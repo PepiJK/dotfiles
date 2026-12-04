@@ -135,4 +135,5 @@
 	"chat.viewSessions.orientation": "stacked",
 	"chat.agentHost.shellTool.initScript.enabled": true,
 	"remote.tunnels.access.preventSleep": true,
+	"sessions.experimental.detailsPosition": "left"
 }
