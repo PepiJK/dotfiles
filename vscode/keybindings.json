@@ -1,19 +1,183 @@
 [
 	{
-		"key": "alt+/",
+		"key": "alt+l",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.toggleAuxiliaryBar",
+				"workbench.action.focusActiveEditorGroup",
+				"multiDiffEditor.focusFileList",
+			],
+		},
+		"when": "isSessionsWindow && !secondarySideBarVisible",
+	},
+	{
+		"key": "alt+l",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.toggleAuxiliaryBar",
+				"workbench.action.chat.focusInput",
+			],
+		},
+		"when": "isSessionsWindow && secondarySideBarVisible",
+	},
+	{
+		"key": "alt+l",
+		"command": "workbench.action.focusAuxiliaryBar",
+		"when": "!isSessionsWindow && !secondarySideBarVisible",
+	},
+	{
+		"key": "alt+l",
 		"command": "workbench.action.toggleAuxiliaryBar",
+		"when": "!isSessionsWindow && secondarySideBarVisible",
 	},
 	{
 		"key": "ctrl+alt+b",
 		"command": "-workbench.action.toggleAuxiliaryBar",
 	},
 	{
+		"key": "alt+h",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.toggleSidebarVisibility",
+				"workbench.action.chat.focusInput",
+			],
+		},
+		"when": "isSessionsWindow && sideBarVisible",
+	},
+	{
+		"key": "alt+h",
+		"command": "workbench.action.toggleSidebarVisibility",
+		"when": "isSessionsWindow && !sideBarVisible",
+	},
+	{
+		"key": "alt+h",
+		"command": "workbench.action.focusSideBar",
+		"when": "!isSessionsWindow && !sideBarVisible",
+	},
+	{
+		"key": "alt+h",
+		"command": "workbench.action.toggleSidebarVisibility",
+		"when": "!isSessionsWindow && sideBarVisible",
+	},
+	{
+		"key": "ctrl+alt+l",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.agentSessions.toggleDetails",
+				"multiDiffEditor.focusFileList",
+			],
+		},
+		"when": "isSessionsWindow && multiDiffEditorFileListAvailable && !multiDiffEditorFileListEnabled",
+	},
+	{
+		"key": "ctrl+alt+l",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.agentSessions.toggleDetails",
+				"workbench.action.focusAuxiliaryBar",
+			],
+		},
+		"when": "isSessionsWindow && !multiDiffEditorFileListAvailable && !auxiliaryBarVisible",
+	},
+	{
+		"key": "ctrl+alt+l",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.agentSessions.toggleDetails",
+				"workbench.action.focusActiveEditorGroup",
+			],
+		},
+		"when": "isSessionsWindow && ((multiDiffEditorFileListAvailable && multiDiffEditorFileListEnabled) || (!multiDiffEditorFileListAvailable && auxiliaryBarVisible))",
+	},
+	{
+		"key": "ctrl+shift+g",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.agentSessions.newChangesTab",
+				"multiDiffEditor.focusFileList",
+			],
+		},
+		"when": "isSessionsWindow",
+	},
+	{
+		"key": "ctrl+shift+e",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.agentSessions.newFileTab",
+				"workbench.action.focusAuxiliaryBar",
+			],
+		},
+		"when": "isSessionsWindow",
+	},
+	{
+		"key": "alt+j",
+		"command": "runCommands",
+		"args": {
+			"commands": [
+				"workbench.action.togglePanel",
+				"workbench.action.chat.focusInput",
+			],
+		},
+		"when": "isSessionsWindow && panelVisible",
+	},
+	{
 		"key": "alt+j",
 		"command": "workbench.action.togglePanel",
+		"when": "!isSessionsWindow || !panelVisible",
 	},
 	{
 		"key": "ctrl+j",
 		"command": "-workbench.action.togglePanel",
+	},
+	{
+		"key": "alt+/",
+		"command": "workbench.action.compareEditor.openSide",
+		"when": "activeEditor == 'workbench.editors.textDiffEditor'",
+	},
+	{
+		"key": "alt+/",
+		"command": "imagePreview.reopenAsText",
+		"when": "activeEditor == 'workbench.editor.imagePreview' && resourceExtname == '.svg'",
+	},
+	{
+		"key": "alt+/",
+		"command": "imagePreview.reopenAsPreview",
+		"when": "activeEditor == 'workbench.editors.files.textFileEditor' && resourceExtname == '.svg'",
+	},
+	{
+		"key": "alt+/",
+		"command": "markdown.togglePreview",
+		"when": "!terminalFocus && ((activeEditor == 'workbench.editors.files.textFileEditor' && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/ && !notebookEditorFocused) || activeCustomEditorId == 'vscode.markdown.preview.editor')",
+	},
+	{
+		"key": "alt+/",
+		"command": "markdown.showSource",
+		"when": "activeWebviewPanelId == 'markdown.preview'",
+	},
+	{
+		"key": "alt+/",
+		"command": "reopenActiveEditorWith",
+		"args": "default",
+		"when": "activeEditor == 'workbench.editor.browser'",
+	},
+	{
+		"key": "alt+/",
+		"command": "reopenActiveEditorWith",
+		"args": "workbench.editor.browser",
+		"when": "activeEditor == 'workbench.editors.files.textFileEditor' && resourceExtname =~ /^\\.(html?|mhtml?)$/i",
+	},
+	{
+		"key": "alt+/",
+		"command": "workbench.action.toggleEditorType",
+		"when": "activeEditor != 'workbench.editors.textDiffEditor' && activeEditor != 'workbench.editor.imagePreview' && activeEditor != 'workbench.editor.browser' && resourceExtname != '.svg' && activeCustomEditorId != 'vscode.markdown.preview.editor' && !(activeEditor == 'workbench.editors.files.textFileEditor' && (resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/ || resourceExtname =~ /^\\.(html?|mhtml?)$/i)) && activeEditorAvailableEditorIds",
 	},
 	{
 		"key": "alt+k w",
