@@ -56,4 +56,12 @@ VSCODE_DIR="$HOME/.config/Code/User"
 link "vscode/settings.json" "$VSCODE_DIR/settings.json"
 link "vscode/keybindings.json" "$VSCODE_DIR/keybindings.json"
 
+# Wayland desktop (Linux only)
+link "fuzzel/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
+link "mako/config" "$HOME/.config/mako/config"
+link "niri/config.kdl" "$HOME/.config/niri/config.kdl"
+link "swaylock/config" "$HOME/.config/swaylock/config"
+link "waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
+link "waybar/style.css" "$HOME/.config/waybar/style.css"
+
 echo "Done."

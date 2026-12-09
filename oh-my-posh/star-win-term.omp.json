@@ -7,13 +7,13 @@
       "alignment": "left",
       "segments": [
         {
-          "foreground": "#E06C75",
+          "foreground": "#F38BA8",
           "style": "plain",
-          "template": "root <#ffffff>in</> ",
+          "template": "root <#CDD6F4>in</> ",
           "type": "root"
         },
         {
-          "foreground": "#55B9C4",
+          "foreground": "#94E2D5",
           "options": {
             "style": "folder"
           },
@@ -22,25 +22,25 @@
           "type": "path"
         },
         {
-          "foreground": "#C678DD",
+          "foreground": "#CBA6F7",
           "options": {
             "fetch_status": true
           },
           "style": "plain",
-          "template": "<#ffffff>on</> {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",
+          "template": "<#CDD6F4>on</> {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",
           "type": "git"
         },
         {
-          "foreground": "#98C379",
+          "foreground": "#A6E3A1",
           "options": {
             "fetch_version": true
           },
           "style": "plain",
-          "template": "<#ffffff>via</> \ue781 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} ",
+          "template": "<#CDD6F4>via</> \ue781 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} ",
           "type": "node"
         },
         {
-          "foreground": "#C94A16",
+          "foreground": "#F38BA8",
           "style": "plain",
           "template": "x ",
           "type": "status"
@@ -53,7 +53,7 @@
       "newline": true,
       "segments": [
         {
-          "foreground": "#63F08C",
+          "foreground": "#A6E3A1",
           "style": "plain",
           "template": "\u279c ",
           "type": "text"

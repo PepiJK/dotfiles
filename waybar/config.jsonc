@@ -1,0 +1,97 @@
+// -*- mode: jsonc -*-
+// [CUSTOM] Minimal Niri laptop bar: workspaces + window | date+time | cpu, memory, audio, power profile, DND, battery, tray.
+{
+    "height": 30,
+    "spacing": 4,
+    "modules-left": [
+        "niri/workspaces",
+        "niri/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "cpu",
+        "memory",
+        "battery",
+        "power-profiles-daemon",
+        "custom/dnd",
+        "tray"
+    ],
+    "niri/workspaces": {
+        "format": "{index}"
+    },
+    "niri/window": {
+        "format": "{title}",
+        "max-length": 40,
+        "separate-outputs": true,
+        "rewrite": {
+            "^//home/josef$": "~",
+            "^//home/josef/(.*)$": "~/$1",
+            "^//(.*)$": "/$1"
+        }
+    },
+    "clock": {
+        "format": "{:%a %d %b · %H:%M}",
+        "format-alt": "{:%Y-%m-%d · %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": true
+    },
+    "memory": {
+        "format": "{percentage}% ",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon} ",
+        "format-bluetooth-muted": "󰝟 {icon} ",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "󰂑",
+            "headset": "󰂑",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "custom/dnd": {
+        "exec": "makoctl mode | grep -qx do-not-disturb && echo '{\"text\": \"󰂛\", \"tooltip\": \"Do Not Disturb: ON\", \"class\": \"dnd\"}' || echo '{\"text\": \"󰂚\", \"tooltip\": \"Do Not Disturb: OFF\", \"class\": \"normal\"}'",
+        "return-type": "json",
+        "on-click": "makoctl mode -t do-not-disturb && pkill -RTMIN+8 waybar",
+        "interval": 5,
+        "signal": 8
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰃨",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "tray": {
+        "spacing": 10
+    }
+}

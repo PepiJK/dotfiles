@@ -11,13 +11,18 @@ title: Architecture
 - `bash/` — Bash startup configuration.
 - `copilot/` — GitHub Copilot CLI settings.
 - `docs/` — Workflow guidance and architecture decisions.
+- `fuzzel/` — Fuzzel Wayland application launcher configuration (Linux only).
 - `ghostty/` — Ghostty terminal configuration.
 - `lazygit/` — Lazygit configuration.
+- `mako/` — Mako Wayland notification daemon configuration (Linux only).
+- `niri/` — Niri Wayland compositor configuration (Linux only).
 - `nvim/` — Neovim setup and plugin configuration.
 - `oh-my-posh/` — Prompt themes for Ghostty and Windows Terminal.
 - `powershell/` — Windows PowerShell profile.
+- `swaylock/` — Swaylock Wayland screen locker configuration (Linux only).
 - `tmux/` — Shared tmux/psmux configuration.
 - `vscode/` — Visual Studio Code settings and keybindings.
+- `waybar/` — Waybar Wayland status bar configuration and stylesheet (Linux only).
 - `windows-terminal/` — Windows Terminal settings.
 
 ## High-Level System Diagram
@@ -41,6 +46,7 @@ flowchart LR
 
 ## Architectural invariants
 
+- **Theme consistency:** All themed applications (terminals, editors, multiplexer, prompt, and Wayland desktop components) standardize on **Catppuccin Mocha**.
 - `setup.sh` and `setup.ps1` remain the source of truth for configuration-to-target mappings; shared configuration targets stay aligned across platforms.
 - Repository configuration is the live source: setup scripts create links or junctions rather than independent copies.
 - Platform-specific behavior stays behind guards in shared configuration or in a platform-specific configuration file.
@@ -55,9 +61,9 @@ flowchart LR
 - **Setup runtime:** Windows setup depends on Scoop, the Windows registry's Shell Folders lookup, and validated environment variables for XDG paths (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME`, `XDG_STATE_HOME`, `XDG_BIN_HOME`, `XDG_RUNTIME_DIR`), tooling storage (`NUGET_PACKAGES`, `GH_CONFIG_DIR`, `AZURE_CONFIG_DIR`, `COPILOT_HOME`, `NPM_CONFIG_CACHE`, `NPM_CONFIG_PREFIX`, `NPM_CONFIG_USERCONFIG`, `NPM_CONFIG_GLOBALCONFIG`, `VSCODE_EXTENSIONS`, `VSCODE_AGENT_FOLDER`, `VSCODE_CLI_DATA_DIR`), and temp directories (`TEMP`, `TMP`).
 - **Shell tooling:** The Bash and PowerShell profiles initialize `fnm` and Oh My Posh; Bash also loads Angular CLI (`ng`) completions. Shortcuts invoke Lazygit, Neovim, Claude (`claude`), and GitHub Copilot CLI (`copilot`).
 - **Agent hosts:** Setup deploys repository instructions and skills for Google Antigravity CLI and GitHub Copilot CLI.
-- **Terminal and multiplexer tooling:** The settings target Ghostty, Windows Terminal, tmux, and psmux. Windows Terminal integrates profiles from WSL, Azure Cloud Shell, and Visual Studio. Linux tmux uses TPM with tmux-sensible, tmux-resurrect, tmux-continuum, and tmux-onedark-theme; Windows psmux uses PPM with psmux-sensible, psmux-resurrect, psmux-continuum, and psmux-theme-onedark.
+- **Terminal and multiplexer tooling:** The settings target Ghostty, Windows Terminal, tmux, and psmux. Windows Terminal integrates profiles from WSL, Azure Cloud Shell, and Visual Studio. Linux tmux uses TPM with tmux-sensible, tmux-resurrect, tmux-continuum, and catppuccin/tmux; Windows psmux uses PPM with psmux-sensible, psmux-resurrect, psmux-continuum, and psmux-theme-catppuccin.
 - **Lazygit:** Editor actions invoke VS Code with `code --wait` and `code --goto`. Diffs render through `extdiff.sh`, a git external diff that runs GNU `diff` from `$XDG_CONFIG_HOME/lazygit` (default `~/.config/lazygit`), so git does not keep worktree files memory-mapped while lazygit shows a partially read diff; on Windows such mappings block editor writes with error 1224.
-- **Neovim:** `lazy.nvim` bootstraps vscode.nvim, Comment.nvim, nvim-treesitter, nvim-lspconfig, nvim-cmp (cmp-nvim-lsp, cmp-buffer, cmp-path, cmp-cmdline, LuaSnip, cmp_luasnip, and friendly-snippets), Telescope (with plenary), which-key, gitsigns, and lualine (with nvim-web-devicons). Missing Tree-sitter parsers are installed on demand using tree-sitter-cli and a C compiler. It enables the Angular (`angularls`) and TypeScript (`ts_ls`) language servers, which must be installed separately.
+- **Neovim:** `lazy.nvim` bootstraps catppuccin/nvim, Comment.nvim, nvim-treesitter, nvim-lspconfig, nvim-cmp (cmp-nvim-lsp, cmp-buffer, cmp-path, cmp-cmdline, LuaSnip, cmp_luasnip, and friendly-snippets), Telescope (with plenary), neo-tree.nvim (with nui.nvim and nvim-web-devicons), which-key, gitsigns, and lualine (with nvim-web-devicons). Missing Tree-sitter parsers are installed on demand using tree-sitter-cli and a C compiler. It enables the Angular (`angularls`) and TypeScript (`ts_ls`) language servers, which must be installed separately.
 - **Other editors and schemas:** VS Code settings integrate Prettier, the C# formatter, VSCodeVim, Material Icon Theme, and GitHub Copilot. VS Code trusts schema sources at `aka.ms`, `developer.microsoft.com`, `json-schema.org`, `json.schemastore.org`, `raw.githubusercontent.com`, `schemastore.azurewebsites.net`, and `www.schemastore.org`; Oh My Posh themes also use the raw GitHub schema.
 
 ## Deployment & Infrastructure

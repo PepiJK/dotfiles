@@ -26,7 +26,6 @@
 	"editor.minimap.enabled": false,
 	"breadcrumbs.enabled": false,
 	"workbench.activityBar.location": "hidden",
-	"workbench.colorTheme": "Dark+",
 	"json.schemaDownload.trustedDomains": {
 		"https://aka.ms": true,
 		"https://developer.microsoft.com/json-schemas/": true,
@@ -135,5 +134,6 @@
 	"chat.viewSessions.orientation": "stacked",
 	"chat.agentHost.shellTool.initScript.enabled": true,
 	"remote.tunnels.access.preventSleep": true,
-	"sessions.experimental.detailsPosition": "left"
+	"sessions.experimental.detailsPosition": "left",
+	"workbench.colorTheme": "Catppuccin Mocha"
 }

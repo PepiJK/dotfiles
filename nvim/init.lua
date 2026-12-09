@@ -12,18 +12,22 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Leader key
+-- Leader keys
 vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
 
 -- Setup lazy.nvim with plugins
 require("lazy").setup({
   -- Theme
   {
-    "Mofiqul/vscode.nvim",
+    "catppuccin/nvim",
+    name = "catppuccin",
     priority = 1000,
     config = function()
-      vim.o.background = "dark"
-      vim.cmd.colorscheme("vscode")
+      require("catppuccin").setup({
+        flavour = "mocha",
+      })
+      vim.cmd.colorscheme("catppuccin-mocha")
     end,
   },
 
@@ -187,6 +191,27 @@ require("lazy").setup({
     end,
   },
 
+  -- Neo-tree (file explorer)
+  {
+    "nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
+      "nvim-tree/nvim-web-devicons",
+    },
+    lazy = false,
+    config = function()
+      require("neo-tree").setup({
+        close_if_last_window = true,
+        filesystem = {
+          follow_current_file = { enabled = true },
+        },
+      })
+      vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle file explorer" })
+    end,
+  },
+
   -- Which-key (keybinding discovery)
   {
     "folke/which-key.nvim",
@@ -209,7 +234,7 @@ require("lazy").setup({
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       require("lualine").setup({
-        options = { theme = "vscode" },
+        options = { theme = "catppuccin-mocha" },
       })
     end,
   },
