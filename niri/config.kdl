@@ -267,8 +267,8 @@ spawn-at-startup "mako"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "nm-applet" "--indicator"
 spawn-at-startup "blueman-applet"
-// [CUSTOM] Set current GNOME wallpaper via swaybg.
-spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/josef/Pictures/Wallpapers/hase.jpg"
+// [CUSTOM] Set Catppuccin Mocha graded wallpaper via swaybg.
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/josef/Pictures/Wallpapers/mulang_cyberpunk-mocha.png"
 spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
