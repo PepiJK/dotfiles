@@ -70,6 +70,7 @@ require("lazy").setup({
           "lua", "vim", "markdown", "python",
           "javascript", "typescript", "bash",
           "html", "css", "scss", "json",
+          "cs", "xml",
         },
         callback = function(event)
           local filetype = vim.bo[event.buf].filetype
@@ -99,16 +100,41 @@ require("lazy").setup({
     end,
   },
 
+  -- Mason (LSP & formatter installer)
+  {
+    "mason-org/mason.nvim",
+    config = function()
+      require("mason").setup({
+        registries = {
+          "github:mason-org/mason-registry",
+          "github:Crashdummyy/mason-registry",
+        },
+      })
+    end,
+  },
+
+  -- C# / .NET (Roslyn LSP)
+  {
+    "seblyng/roslyn.nvim",
+    ft = "cs",
+    opts = {},
+  },
+
   -- LSP Configuration
   {
     "neovim/nvim-lspconfig",
-    dependencies = { "hrsh7th/cmp-nvim-lsp" },
+    dependencies = {
+      "mason-org/mason.nvim",
+      "mason-org/mason-lspconfig.nvim",
+      "hrsh7th/cmp-nvim-lsp",
+    },
     config = function()
       vim.lsp.config("*", {
         capabilities = require("cmp_nvim_lsp").default_capabilities(),
       })
-      vim.lsp.enable("angularls")
-      vim.lsp.enable("ts_ls")
+      require("mason-lspconfig").setup({
+        ensure_installed = { "angularls", "ts_ls" },
+      })
 
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(event)
@@ -239,6 +265,49 @@ require("lazy").setup({
       })
     end,
   },
+
+  -- Autopairs
+  {
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    config = function()
+      require("nvim-autopairs").setup({})
+    end,
+  },
+
+  -- Formatting
+  {
+    "stevearc/conform.nvim",
+    event = "BufWritePre",
+    cmd = "ConformInfo",
+    keys = {
+      {
+        "<leader>cf",
+        function()
+          require("conform").format({ async = true, lsp_format = "fallback" })
+        end,
+        mode = { "n", "v" },
+        desc = "Format buffer",
+      },
+    },
+    opts = {
+      formatters_by_ft = {
+        javascript = { "prettier" },
+        typescript = { "prettier" },
+        html = { "prettier" },
+        css = { "prettier" },
+        scss = { "prettier" },
+        json = { "prettier" },
+        markdown = { "prettier" },
+        lua = { "stylua" },
+        python = { "ruff_format", "black", stop_after_first = true },
+      },
+      format_on_save = {
+        timeout_ms = 500,
+        lsp_format = "fallback",
+      },
+    },
+  },
 }, { rocks = { enabled = false } })
 
 -- Core editor settings
@@ -251,9 +320,15 @@ vim.opt.smartindent = true
 vim.opt.wrap = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+vim.opt.cmdheight = 0
+vim.opt.undofile = true
+vim.opt.cursorline = true
 
 -- Clear search highlights with Escape in normal mode
 vim.keymap.set("n", "<Esc>", ":nohl<CR>", { desc = "Clear search highlights" })
+
+-- Toggle word wrap (matches VS Code)
+vim.keymap.set({ "n", "i" }, "<A-z>", "<cmd>set wrap!<CR>", { desc = "Toggle word wrap" })
 
 -- Clipboard (works on Windows + Linux)
 vim.keymap.set("v", "<leader>y", '"+y',  { desc = "Copy to clipboard" })
