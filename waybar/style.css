@@ -46,10 +46,43 @@ window#waybar {
 #power-profiles-daemon,
 #custom-dnd,
 #battery,
-#tray {
+#tray,
+#custom-power {
     padding: 0 8px;
     color: #a6adc8;
     background: transparent;
+}
+
+#custom-power {
+    padding: 0 10px 0 8px;
+}
+
+#custom-power:hover {
+    color: #f38ba8;
+}
+
+menu {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+menuitem {
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+menuitem:hover {
+    background-color: #313244;
+    color: #89b4fa;
+}
+
+menu separator {
+    background-color: #313244;
+    min-height: 1px;
+    margin: 4px 8px;
 }
 
 #pulseaudio.muted {

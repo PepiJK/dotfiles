@@ -13,6 +13,7 @@ title: Architecture
 - `docs/` — Workflow guidance and architecture decisions.
 - `fuzzel/` — Fuzzel Wayland application launcher configuration (Linux only).
 - `ghostty/` — Ghostty terminal configuration.
+- `greetd/` — greetd + tuigreet Wayland display manager configuration, Catppuccin Mocha TTY palette, systemd drop-in, PAM keyring unlock, quiet printk sysctl, and console font config (Linux only).
 - `lazygit/` — Lazygit configuration.
 - `mako/` — Mako Wayland notification daemon configuration (Linux only).
 - `niri/` — Niri Wayland compositor configuration (Linux only).

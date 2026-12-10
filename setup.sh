@@ -63,5 +63,30 @@ link "niri/config.kdl" "$HOME/.config/niri/config.kdl"
 link "swaylock/config" "$HOME/.config/swaylock/config"
 link "waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
 link "waybar/style.css" "$HOME/.config/waybar/style.css"
+link "waybar/power-menu.xml" "$HOME/.config/waybar/power-menu.xml"
+
+install_system() {
+	local src="$DOTFILES/$1"
+	local dst="$2"
+
+	if [[ -L "$dst" ]] || ! cmp -s "$src" "$dst" 2>/dev/null; then
+		sudo install -Dm 644 "$src" "$dst"
+		echo "COPY  $dst <- $src"
+		return 0
+	fi
+	return 1
+}
+
+# Display manager (Linux only, system-level; installed with 644 when /etc/greetd exists)
+if [[ -d /etc/greetd ]]; then
+	install_system "greetd/config.toml" "/etc/greetd/config.toml"
+	install_system "greetd/catppuccin-mocha.vtrgb" "/etc/greetd/catppuccin-mocha.vtrgb"
+	if install_system "greetd/override.conf" "/etc/systemd/system/greetd.service.d/override.conf"; then
+		sudo systemctl daemon-reload
+	fi
+	install_system "greetd/20-quiet-printk.conf" "/etc/sysctl.d/20-quiet-printk.conf"
+	install_system "greetd/pam-greetd" "/etc/pam.d/greetd"
+	install_system "greetd/vconsole.conf" "/etc/vconsole.conf"
+fi
 
 echo "Done."

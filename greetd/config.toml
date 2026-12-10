@@ -1,0 +1,6 @@
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --time-format '%a, %d %b %Y - %H:%M' --width 60 --window-padding 2 --container-padding 2 --asterisks --remember --remember-user-session --sessions /usr/share/wayland-sessions --cmd niri-session --power-shutdown 'systemctl poweroff' --power-reboot 'systemctl reboot' --theme 'border=blue;text=white;prompt=green;time=blue;action=blue;button=magenta;container=black;input=white'"
+user = "greeter"

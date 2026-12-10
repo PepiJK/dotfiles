@@ -17,7 +17,8 @@
         "battery",
         "power-profiles-daemon",
         "custom/dnd",
-        "tray"
+        "tray",
+        "custom/power"
     ],
     "niri/workspaces": {
         "format": "{index}"
@@ -93,5 +94,18 @@
     },
     "tray": {
         "spacing": 10
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip-format": "Power menu",
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/power-menu.xml",
+        "menu-actions": {
+            "lock": "swaylock -f",
+            "sleep": "systemctl suspend",
+            "logout": "niri msg action quit --skip-confirmation",
+            "reboot": "systemctl reboot",
+            "shutdown": "systemctl poweroff"
+        }
     }
 }
