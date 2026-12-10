@@ -58,12 +58,21 @@ link "vscode/keybindings.json" "$VSCODE_DIR/keybindings.json"
 
 # Wayland desktop (Linux only)
 link "fuzzel/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
+link "gtk/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
+link "gtk/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+link "gtk/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+link "gtk/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
 link "mako/config" "$HOME/.config/mako/config"
 link "niri/config.kdl" "$HOME/.config/niri/config.kdl"
 link "swaylock/config" "$HOME/.config/swaylock/config"
 link "waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
 link "waybar/style.css" "$HOME/.config/waybar/style.css"
 link "waybar/power-menu.xml" "$HOME/.config/waybar/power-menu.xml"
+
+if command -v gsettings >/dev/null 2>&1; then
+	gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+	gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+fi
 
 install_system() {
 	local src="$DOTFILES/$1"
