@@ -38,13 +38,13 @@
         "contextTier": "default"
       },
       "rubber-duck": {
-        "model": "gpt-6.2-sol",
+        "model": "gpt-6.1-sol",
         "providerId": "copilot",
-        "effortLevel": "medium",
+        "effortLevel": "high",
         "contextTier": "default"
       },
       "code-review": {
-        "model": "gpt-6.2-sol",
+        "model": "gpt-6.1-sol",
         "providerId": "copilot",
         "effortLevel": "xhigh",
         "contextTier": "default"
@@ -56,16 +56,15 @@
         "contextTier": "default"
       },
       "security-review": {
-        "model": "gpt-6.2-sol",
+        "model": "gpt-6.1-sol",
         "providerId": "copilot",
-        "effortLevel": "xhigh",
+        "effortLevel": "high",
         "contextTier": "default"
       }
     }
   },
-  "model": "claude-opus-5.5",
+  "model": "gemini-4-neon",
   "modelProviderId": "copilot",
-  "effortLevel": "high",
   "enabledPlugins": {
     "browser-use": false,
     "computer-use": true
