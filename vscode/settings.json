@@ -125,7 +125,7 @@
 		"typescript": true,
 		"markdown": true
 	},
-	"workbench.experimental.modernUI": false,
+	"workbench.experimental.modernUI": true,
 	"git.openRepositoryInParentFolders": "always",
 	"chat.viewSessions.orientation": "stacked",
 	"chat.agentHost.shellTool.initScript.enabled": true,
