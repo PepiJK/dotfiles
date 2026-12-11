@@ -24,29 +24,31 @@ if (-not $UserDocuments) {
 	$UserDocuments = "$UserHome\Documents"
 }
 
-# Variable name -> expected path (relative to $env:SCOOP) used in the example fix script
+# Variable name -> example path (relative to $Root) used in the fix snippet
 $RequiredEnv = [ordered]@{
-	SCOOP                   = ""
-	XDG_CONFIG_HOME         = ".config"
-	XDG_DATA_HOME           = ".local\share"
-	XDG_CACHE_HOME          = ".cache"
-	XDG_STATE_HOME          = ".local\state"
-	XDG_BIN_HOME            = ".local\bin"
-	XDG_RUNTIME_DIR         = ".local\run"
-	NUGET_PACKAGES          = "persist\nuget\packages"
+	SCOOP                   = "scoop"
+	XDG_CONFIG_HOME         = ".xdg\config"
+	XDG_DATA_HOME           = ".xdg\data"
+	XDG_CACHE_HOME          = ".xdg\cache"
+	XDG_STATE_HOME          = ".xdg\state"
+	XDG_BIN_HOME            = ".xdg\bin"
+	XDG_RUNTIME_DIR         = ".xdg\runtime"
+	NUGET_PACKAGES          = ".nuget\packages"
 	GH_CONFIG_DIR           = ".config\gh"
 	AZURE_CONFIG_DIR        = ".config\azure"
 	COPILOT_HOME            = ".copilot"
-	TEMP                    = "temp"
-	TMP                     = "temp"
-	NPM_CONFIG_CACHE        = "npm-cache"
-	NPM_CONFIG_PREFIX       = "npm-global"
+	TEMP                    = ".temp"
+	TMP                     = ".temp"
+	NPM_CONFIG_CACHE        = ".npm-cache"
+	NPM_CONFIG_PREFIX       = ".npm-global"
 	NPM_CONFIG_USERCONFIG   = ".config\npm\user.npmrc"
 	NPM_CONFIG_GLOBALCONFIG = ".config\npm\global.npmrc"
 	VSCODE_EXTENSIONS       = ".vscode-extensions"
 	VSCODE_AGENT_FOLDER     = ".vscode-server"
 	VSCODE_CLI_DATA_DIR     = ".vscode-server\cli"
 }
+
+$FileEnvVars = @("NPM_CONFIG_USERCONFIG", "NPM_CONFIG_GLOBALCONFIG")
 
 $MissingEnv = @()
 $UserEnvKey = "Registry::HKEY_USERS\$UserSID\Environment"
@@ -69,19 +71,77 @@ foreach ($name in $RequiredEnv.Keys) {
 if ($MissingEnv.Count -gt 0) {
 	Write-Host "Missing or invalid environment variables (unset or path does not exist):" -ForegroundColor Red
 	$MissingEnv | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
-	Write-Host "`nExample script to fix them (adjust the root, run in PowerShell, then open a new terminal):`n"
-	Write-Host '$Root = "C:\Program Files\EigeneProgramme"'
+	Write-Host "`nExample script to fix them (adjust `$Root for this machine, run in PowerShell, then open a new terminal):`n"
+	$ExampleRoot = "C:\_Projekte\_Software"
+	if ($env:SCOOP) {
+		$ExampleRoot = Split-Path -Parent $env:SCOOP
+	}
+	Write-Host "`$Root = `"$ExampleRoot`" # adjust per machine"
+	$CreatedPaths = @()
 	foreach ($name in $MissingEnv) {
 		$rel = $RequiredEnv[$name]
-		if ($rel) {
-			Write-Host "[Environment]::SetEnvironmentVariable('$name', `"`$Root\$rel`", 'User')"
-		} else {
-			Write-Host "[Environment]::SetEnvironmentVariable('$name', `$Root, 'User')"
+		Write-Host "[Environment]::SetEnvironmentVariable('$name', `"`$Root\$rel`", 'User')"
+		$isNewPath = $CreatedPaths -notcontains $rel
+		if ($isNewPath) {
+			$CreatedPaths += $rel
+			$isFileVar = $FileEnvVars -contains $name
+			if ($isFileVar) {
+				Write-Host "New-Item -ItemType File -Path `"`$Root\$rel`" -Force | Out-Null"
+			} else {
+				Write-Host "New-Item -ItemType Directory -Path `"`$Root\$rel`" -Force | Out-Null"
+			}
 		}
 	}
-	Write-Host "`nMake sure the directories exist (create them or install the tools via Scoop)."
 	exit 1
 }
+
+# Merge the target user's PATH so prerequisite checks work under a separate admin account
+$UserPath = (Get-ItemProperty $UserEnvKey -Name "Path" -ErrorAction SilentlyContinue).Path
+$ExtraPaths = @("$env:SCOOP\shims", $env:NPM_CONFIG_PREFIX)
+if ($UserPath) {
+	$ExtraPaths += ($UserPath -split ';')
+}
+$CurrentPaths = $env:PATH -split ';'
+foreach ($entry in $ExtraPaths) {
+	$isNewEntry = $entry -and ($CurrentPaths -notcontains $entry)
+	if ($isNewEntry) {
+		$env:PATH = "$entry;$env:PATH"
+		$CurrentPaths += $entry
+	}
+}
+
+# Scoop: sync missing buckets and apps from scoop/scoopfile.json
+$ScoopCmd = "$env:SCOOP\shims\scoop.ps1"
+$HasScoop = (Test-Path $ScoopCmd) -or [bool](Get-Command scoop -ErrorAction SilentlyContinue)
+$ScoopfilePath = Join-Path $Dotfiles "scoop\scoopfile.json"
+$MissingPrereqs = @()
+
+if (-not $HasScoop) {
+	$MissingPrereqs += "Scoop - install with: irm get.scoop.sh | iex (into `$env:SCOOP)"
+} elseif (Test-Path $ScoopfilePath) {
+	$Scoopfile = Get-Content $ScoopfilePath -Raw | ConvertFrom-Json
+	$MissingBuckets = @($Scoopfile.buckets | Where-Object { -not (Test-Path "$env:SCOOP\buckets\$($_.Name)") })
+	$MissingApps = @($Scoopfile.apps | Where-Object { -not (Test-Path "$env:SCOOP\apps\$($_.Name)\current") })
+	$NeedsScoopSync = ($MissingBuckets.Count -gt 0) -or ($MissingApps.Count -gt 0)
+
+	if ($NeedsScoopSync) {
+		if ($MissingBuckets.Count -gt 0) {
+			Write-Host "Missing Scoop buckets: $(($MissingBuckets.Name) -join ', ')" -ForegroundColor Yellow
+		}
+		if ($MissingApps.Count -gt 0) {
+			Write-Host "Missing Scoop apps: $(($MissingApps.Name) -join ', ')" -ForegroundColor Yellow
+		}
+		Write-Host "Syncing Scoop apps from $ScoopfilePath..."
+		if (Test-Path $ScoopCmd) {
+			& $ScoopCmd import $ScoopfilePath
+		} else {
+			scoop import $ScoopfilePath
+		}
+	} else {
+		Write-Host "Scoop buckets and apps up to date."
+	}
+}
+
 $UserProfilePath = "$UserDocuments\PowerShell\Microsoft.PowerShell_profile.ps1"
 $UserProfilePath51 = "$UserDocuments\WindowsPowerShell\Microsoft.PowerShell_profile.ps1"
 
@@ -228,5 +288,36 @@ if (Test-Path $PsmuxLink) {
 }
 New-Item -ItemType Junction -Path $PsmuxLink -Target $PsmuxTarget | Out-Null
 Write-Host "JUNCTION  $PsmuxLink -> $PsmuxTarget"
+
+# Check non-Scoop tools and post-install packages
+$HasWinTermStable = Test-Path "$UserLocalAppData\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe"
+$HasWinTermPreview = Test-Path "$UserLocalAppData\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe"
+$HasWinTermCmd = [bool](Get-Command wt -ErrorAction SilentlyContinue)
+if (-not ($HasWinTermStable -or $HasWinTermPreview -or $HasWinTermCmd)) {
+	$MissingPrereqs += "Windows Terminal - install from the Microsoft Store"
+}
+
+$HasVsCodeCmd = [bool](Get-Command code -ErrorAction SilentlyContinue)
+$HasVsCodeScoop = Test-Path "$env:SCOOP\apps\vscode\current"
+$HasVsCodeUser = Test-Path "$UserLocalAppData\Programs\Microsoft VS Code\Code.exe"
+if (-not ($HasVsCodeCmd -or $HasVsCodeScoop -or $HasVsCodeUser)) {
+	$MissingPrereqs += "VS Code - install via Scoop (scoop install extras/vscode) or portable/installer"
+}
+
+$HasCopilotCmd = [bool](Get-Command copilot -ErrorAction SilentlyContinue)
+$HasCopilotNpm = Test-Path "$env:NPM_CONFIG_PREFIX\copilot.ps1"
+if (-not ($HasCopilotCmd -or $HasCopilotNpm)) {
+	$MissingPrereqs += "GitHub Copilot CLI - install with: npm install -g @github/copilot (after fnm install --lts)"
+}
+
+$HasYaziFlavor = Test-Path "$UserAppData\yazi\config\flavors\catppuccin-mocha.yazi"
+if (-not $HasYaziFlavor) {
+	$MissingPrereqs += "Yazi catppuccin-mocha flavor - install with: ya pkg install"
+}
+
+if ($MissingPrereqs.Count -gt 0) {
+	Write-Host "`nMissing tools or packages:" -ForegroundColor Yellow
+	$MissingPrereqs | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
+}
 
 Write-Host "Done."

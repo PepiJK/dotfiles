@@ -21,6 +21,7 @@ title: Architecture
 - `nvim/` — Neovim setup and plugin configuration.
 - `oh-my-posh/` — Prompt themes for Ghostty and Windows Terminal.
 - `powershell/` — Windows PowerShell profile.
+- `scoop/` — Windows Scoop bucket and app manifest (`scoopfile.json`) synced by `setup.ps1`.
 - `swaylock/` — Swaylock Wayland screen locker configuration (Linux only).
 - `tmux/` — Shared tmux/psmux configuration.
 - `vscode/` — Visual Studio Code settings and keybindings.
@@ -43,7 +44,7 @@ flowchart LR
 ## Core Components
 
 - `setup.sh` is the Linux installer entry point. It creates symlinks from repository configurations to the user's home and application configuration paths.
-- `setup.ps1` is the Windows installer entry point. It targets a named user, requires Administrator privileges plus Scoop and XDG environment variables, and creates symlinks and application-data junctions.
+- `setup.ps1` is the Windows installer entry point. It targets a named user, requires Administrator privileges plus Scoop and XDG environment variables, syncs missing Scoop buckets and apps from `scoop/scoopfile.json`, creates symlinks and application-data junctions, and reports missing non-Scoop prerequisites.
 - The Bash and PowerShell profiles are interactive shell entry points. They load prompt and runtime tooling and expose command shortcuts.
 - The terminal, editor, multiplexer, and prompt folders contain settings consumed by their respective applications; Neovim also bootstraps its plugins at startup.
 

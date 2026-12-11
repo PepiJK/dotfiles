@@ -10,7 +10,7 @@ Cross-platform dotfiles for Arch Linux and Windows 11.
 ## Setup
 
 - **Linux:** Run `bash setup.sh`.
-- **Windows:** Run `.\setup.ps1 -UserName <username>` in PowerShell 7 as Administrator. The script validates that Scoop and these environment variables are set and point to existing paths:
+- **Windows:** Run `.\setup.ps1 -UserName <username>` in PowerShell 7 as Administrator. The script validates that Scoop and these environment variables are set and point to existing paths, syncs any missing Scoop buckets/apps from `scoop\scoopfile.json`, links configurations, and reports missing non-Scoop tools (Windows Terminal, VS Code, GitHub Copilot CLI, Yazi flavor):
     - `SCOOP`: Scoop's installation directory.
     - `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME`, `XDG_STATE_HOME`, `XDG_BIN_HOME`, `XDG_RUNTIME_DIR`: XDG base directories.
     - `NUGET_PACKAGES`, `GH_CONFIG_DIR`, `AZURE_CONFIG_DIR`, `COPILOT_HOME`: CLI and SDK config/data directories.
