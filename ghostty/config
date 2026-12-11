@@ -51,7 +51,7 @@
 window-padding-color = background
 window-padding-balance = true
 font-family = JetBrainsMono Nerd Font
-theme = Catppuccin Mocha
+theme = dark:Catppuccin Mocha,light:Catppuccin Mocha
 font-size = 14
 maximize = true
 
