@@ -51,6 +51,11 @@ link "lazygit/extdiff.sh" "$HOME/.config/lazygit/extdiff.sh"
 # Neovim
 link "nvim/init.lua" "$HOME/.config/nvim/init.lua"
 
+# Yazi
+link "yazi/yazi.toml" "$HOME/.config/yazi/yazi.toml"
+link "yazi/theme.toml" "$HOME/.config/yazi/theme.toml"
+link "yazi/package.toml" "$HOME/.config/yazi/package.toml"
+
 # VS Code (Linux path)
 VSCODE_DIR="$HOME/.config/Code/User"
 link "vscode/settings.json" "$VSCODE_DIR/settings.json"

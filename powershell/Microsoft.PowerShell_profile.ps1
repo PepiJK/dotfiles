@@ -2,10 +2,26 @@
 fnm env --use-on-cd --version-file-strategy=recursive | Out-String | Invoke-Expression
 Set-FnmOnLoad
 
+# env variables
+$env:EDITOR = "nvim"
+$env:YAZI_FILE_ONE = "$env:SCOOP\apps\git\current\usr\bin\file.exe"
+
 # aliases
 Set-Alias -Name lg -Value lazygit
 Set-Alias -Name co -Value copilot
 function vibe { copilot --yolo @args }
+
+# yazi shell wrapper (cd on exit)
+function y {
+	$tmp = (New-TemporaryFile).FullName
+	yazi @args --cwd-file="$tmp"
+	$cwd = Get-Content -Path $tmp -Encoding UTF8
+	$hasChangedDir = -not [String]::IsNullOrEmpty($cwd) -and $cwd -ne $PWD.Path
+	if ($hasChangedDir) {
+		Set-Location -LiteralPath (Resolve-Path -LiteralPath $cwd).Path
+	}
+	Remove-Item -Path $tmp -ErrorAction SilentlyContinue
+}
 
 if (-not [Console]::IsOutputRedirected) {
 	# PSReadLine

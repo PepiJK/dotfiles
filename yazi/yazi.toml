@@ -1,0 +1,10 @@
+[mgr]
+show_hidden = true
+sort_dir_first = true
+linemode = "size"
+
+[opener]
+edit = [
+	{ run = "nvim %s", desc = "nvim", block = true },
+	{ run = "code %s", desc = "code", orphan = true },
+]

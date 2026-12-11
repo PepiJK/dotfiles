@@ -26,6 +26,7 @@ title: Architecture
 - `vscode/` — Visual Studio Code settings and keybindings.
 - `waybar/` — Waybar Wayland status bar configuration and stylesheet (Linux only).
 - `windows-terminal/` — Windows Terminal settings.
+- `yazi/` — Yazi terminal file manager configuration, Catppuccin Mocha theme, and package manifest.
 
 ## High-Level System Diagram
 
@@ -61,7 +62,8 @@ flowchart LR
 ## External Integrations
 
 - **Setup runtime:** Windows setup depends on Scoop, the Windows registry's Shell Folders lookup, and validated environment variables for XDG paths (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME`, `XDG_STATE_HOME`, `XDG_BIN_HOME`, `XDG_RUNTIME_DIR`), tooling storage (`NUGET_PACKAGES`, `GH_CONFIG_DIR`, `AZURE_CONFIG_DIR`, `COPILOT_HOME`, `NPM_CONFIG_CACHE`, `NPM_CONFIG_PREFIX`, `NPM_CONFIG_USERCONFIG`, `NPM_CONFIG_GLOBALCONFIG`, `VSCODE_EXTENSIONS`, `VSCODE_AGENT_FOLDER`, `VSCODE_CLI_DATA_DIR`), and temp directories (`TEMP`, `TMP`).
-- **Shell tooling:** The Bash and PowerShell profiles initialize `fnm` and Oh My Posh; Bash also loads Angular CLI (`ng`) completions. Shortcuts invoke Lazygit, Neovim, Claude (`claude`), and GitHub Copilot CLI (`copilot`).
+- **Shell tooling:** The Bash and PowerShell profiles initialize `fnm` and Oh My Posh; Bash also loads Angular CLI (`ng`) completions. Shortcuts invoke Lazygit, Neovim, Yazi (`y` cwd-on-exit wrapper), Claude (`claude`), and GitHub Copilot CLI (`copilot`).
+- **Yazi:** Uses `package.toml` (`ya pkg install`) to install the `yazi-rs/flavors:catppuccin-mocha` flavor referenced by `theme.toml`.
 - **Agent hosts:** Setup deploys repository instructions and skills for Google Antigravity CLI and GitHub Copilot CLI.
 - **Terminal and multiplexer tooling:** The settings target Ghostty, Windows Terminal, tmux, and psmux. Windows Terminal integrates profiles from WSL, Azure Cloud Shell, and Visual Studio. Linux tmux uses TPM with tmux-sensible, tmux-resurrect, tmux-continuum, and catppuccin/tmux; Windows psmux uses PPM with psmux-sensible, psmux-resurrect, psmux-continuum, and psmux-theme-catppuccin.
 - **Lazygit:** Editor actions invoke VS Code with `code --wait` and `code --goto`. Diffs render through `extdiff.sh`, a git external diff that runs GNU `diff` from `$XDG_CONFIG_HOME/lazygit` (default `~/.config/lazygit`), so git does not keep worktree files memory-mapped while lazygit shows a partially read diff; on Windows such mappings block editor writes with error 1224.

@@ -199,6 +199,11 @@ Link "lazygit\extdiff.sh" "$env:XDG_CONFIG_HOME\lazygit\extdiff.sh"
 # Neovim
 Link "nvim\init.lua" "$env:XDG_CONFIG_HOME\nvim\init.lua"
 
+# Yazi
+Link "yazi\yazi.toml" "$UserAppData\yazi\config\yazi.toml"
+Link "yazi\theme.toml" "$UserAppData\yazi\config\theme.toml"
+Link "yazi\package.toml" "$UserAppData\yazi\config\package.toml"
+
 # VS Code
 $VscodeDirs = @(
 	"$UserAppData\Code\User"

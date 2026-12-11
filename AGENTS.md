@@ -52,6 +52,7 @@ Whenever a configuration entry is added or edited, update the `Structure` table 
 | `vscode/`           | `settings.json`, `keybindings.json`    | `~/.config/Code/User/` (Linux) / `$UserAppData\Code\User\` (Windows standard profile) / `$SCOOP\persist\vscode\data\user-data\User\` (Windows Scoop portable)                                                                                                 |
 | `waybar/`           | `config.jsonc`, `style.css`, `power-menu.xml` | `~/.config/waybar/` (Linux only)                                                                                                                                                                                                                                                                          |
 | `windows-terminal/` | `settings.json`                        | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal*\LocalState\` (Windows only, MS Store)                                                                                                                                                                     |
+| `yazi/`             | `yazi.toml`, `theme.toml`, `package.toml` | `~/.config/yazi/` (Linux) / `$UserAppData\yazi\config\` (Windows)                                                                                                                                                                                             |
 
 ## Platform notes
 
