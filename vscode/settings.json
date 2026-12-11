@@ -17,7 +17,6 @@
 		"editor.defaultFormatter": "ms-dotnettools.csharp"
 	},
 	"editor.lineNumbers": "relative",
-	"workbench.startupEditor": "none",
 	"editor.fontFamily": "JetBrainsMono Nerd Font",
 	"window.titleBarStyle": "custom",
 	"git.autofetch": true,
@@ -121,9 +120,6 @@
 		"<C-.>": false,
 		"<C-i>": false
 	},
-	"extensions.experimental.affinity": {
-		"vscodevim.vim": 1
-	},
 	"prettier.requireConfig": true,
 	"github.copilot.enable": {
 		"typescript": true,
@@ -134,6 +130,6 @@
 	"chat.viewSessions.orientation": "stacked",
 	"chat.agentHost.shellTool.initScript.enabled": true,
 	"remote.tunnels.access.preventSleep": true,
-	"sessions.experimental.detailsPosition": "left",
-	"workbench.colorTheme": "Catppuccin Mocha"
+    "sessions.experimental.detailsPosition": "left",
+    "workbench.colorTheme": "Catppuccin Mocha"
 }
