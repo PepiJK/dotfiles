@@ -403,6 +403,8 @@ binds {
     Mod+O repeat=false { toggle-overview; }
 
     Mod+Q repeat=false { close-window; }
+    // [CUSTOM] Close all open windows across every workspace.
+    Mod+Shift+Q repeat=false hotkey-overlay-title="Close All Windows" { spawn-sh "niri msg --json windows | jq -r '.[].id' | xargs -r -n1 niri msg action close-window --id"; }
 
     Mod+Left  { focus-column-left; }
     Mod+Down  { focus-window-down; }
