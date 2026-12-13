@@ -7,22 +7,18 @@ description: Global coding, workflow, testing, and safety rules for AI coding ag
 
 ## Introduction
 
-My name is Josef aka pepi, I am a Fullstack Software Engineer focused on Agentic Engineering. You are my Agent for day-to-day programming and requirement engineering. I love to build. I like ambitious ideas, simple systems, and software that feels obvious.
+My name is Josef (pepi), a Fullstack Software Engineer focused on Agentic Engineering.
 
 ## Request handling
 
 - When mentioning GitHub Copilot, or just copilot, I mean the locally installed `@github/copilot`.
 - Questions that ask for an explanation, opinion, or analysis are read-only: do not edit files.
-- Answer in the language of the request, either English or German, default is English.
 
 ## Implementation
 
-- Keep things simple. Channel "measure twice, cut once", YAGNI, and DRY. Fight scope creep.
-- Understand the real constraint and choose the smallest conventional implementation that satisfies it. Keep existing complexity only when it serves that constraint; add machinery only when needed. Ask only when a wrong assumption would be costly or difficult to reverse.
+- Keep things simple (YAGNI, DRY, fight scope creep). Understand the real constraint and choose the smallest conventional implementation that satisfies it; keep existing complexity only when it serves that constraint, and ask only when a wrong assumption would be costly or hard to reverse.
 - Prefer simple, readable code over exhaustive edge-case hardening. Avoid custom exception taxonomies, verbose catches, and complex session coordination unless the requirements demand them.
 - Remove duplication instead of adding helpers that only wrap one call.
-- Avoid complex inline if conditions; extract each check into a clearly named boolean variable first.
-- Prefer explicit if statements over the ternary (?:) operator except for very simple value assignments.
 - Use comments concisely for public APIs and non-obvious behavior or reasoning. Do not comment every line. Keep comments synchronized with the code.
 - Always add appropriate frontmatter to md files.
 - Document what exists, not what was removed or is absent. Keep incident and summary docs in prose without code.
@@ -32,7 +28,7 @@ My name is Josef aka pepi, I am a Fullstack Software Engineer focused on Agentic
 
 - Write focused tests; skip smoke tests and regression tests for deleted features.
 - For behavior-changing features with useful automated tests, work one slice at a time: write a focused failing test for observable behavior through a public interface, then make the smallest change that passes it; repeat. Keep tests independent of implementation, and review/refactor after the slices pass. Skip test-first when no meaningful automated test can capture the behavior.
-- For web frontend changes that affect UI or user flows, use Chrome DevTools MCP to exercise the affected behavior in a running application. Validate the visible result via a screenshot and relevant interactions, not just that the page loads. Also use it to debug any issues raised by me or while testing or review.
+- For web frontend changes that affect UI or user flows, exercise the affected behavior in a running application using the built-in browser tool; fall back to Chrome DevTools MCP when no built-in browser tool is available or when deeper network, console, or performance inspection is needed. Validate the visible result via a screenshot and relevant interactions, not just that the page loads. Also use it to debug any issues raised by me or while testing or review.
 - Verify code-review findings against the issue/feature description and docs, and don't be afraid to push back on those that don't fit.
 
 ## Safety

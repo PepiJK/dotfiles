@@ -236,6 +236,7 @@ Link "windows-terminal\settings.json" "$UserLocalAppData\Packages\Microsoft.Wind
 
 # AI Agents (GitHub Copilot — Windows work setup)
 Link ".agents\AGENTS.md" "$env:COPILOT_HOME\copilot-instructions.md"
+Link ".agents\mcp-config.json" "$env:COPILOT_HOME\mcp-config.json"
 Link "copilot\settings.json" "$env:COPILOT_HOME\settings.json"
 
 # AI Agent Skills (GitHub Copilot)

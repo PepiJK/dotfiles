@@ -32,6 +32,7 @@ link "oh-my-posh/star-win-term.omp.json" "$HOME/.config/oh-my-posh/star-win-term
 
 # AI Agents (Google Antigravity — Linux home setup)
 link ".agents/AGENTS.md" "$HOME/.gemini/antigravity-cli/rules/AGENTS.md"
+link ".agents/mcp-config.json" "$HOME/.gemini/config/mcp_config.json"
 
 # AI Agent Skills (Google Antigravity)
 for skill in pepi-unslop pepi-project-setup pepi-interview pepi-visualize pepi-show-me pepi-retro; do
