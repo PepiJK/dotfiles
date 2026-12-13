@@ -1,5 +1,7 @@
 # [CUSTOM] Catppuccin Mocha palette with JetBrainsMono Nerd Font.
 font=JetBrainsMono Nerd Font 11
+# [CUSTOM] Pin notifications to the 27" 2560x1440 monitor (falls back to focused output if absent).
+output=DP-3
 background-color=#1e1e2e
 text-color=#cdd6f4
 border-color=#89b4fa
