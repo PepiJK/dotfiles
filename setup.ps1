@@ -1,4 +1,4 @@
-#Requires -RunAsAdministrator
+﻿#Requires -RunAsAdministrator
 
 param(
 	[Parameter(Mandatory)]
@@ -234,19 +234,27 @@ Link "windows-terminal\settings.json" "$UserLocalAppData\Packages\Microsoft.Wind
 # Windows Terminal Preview (MS Store, same settings as stable)
 Link "windows-terminal\settings.json" "$UserLocalAppData\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\LocalState\settings.json"
 
-# AI Agents (Google Antigravity & GitHub Copilot)
-Link ".agents\AGENTS.md" "$UserHome\.gemini\antigravity-cli\rules\AGENTS.md"
+# AI Agents (GitHub Copilot — Windows work setup)
 Link ".agents\AGENTS.md" "$env:COPILOT_HOME\copilot-instructions.md"
-Link ".agents\AGENTS.md" "$UserHome\.agents\AGENTS.md"
 Link "copilot\settings.json" "$env:COPILOT_HOME\settings.json"
 
-# AI Agent Skills (Google Antigravity & GitHub Copilot)
+# AI Agent Skills (GitHub Copilot)
 $AgentSkills = @("pepi-unslop", "pepi-project-setup", "pepi-interview", "pepi-visualize", "pepi-show-me", "pepi-retro")
 foreach ($skill in $AgentSkills) {
 	$skillDir = ".agents\skills\$skill"
-	LinkJunction $skillDir "$UserHome\.gemini\antigravity-cli\skills\$skill"
-	LinkJunction $skillDir "$UserHome\.agents\skills\$skill"
 	LinkJunction $skillDir "$env:COPILOT_HOME\skills\$skill"
+}
+
+# Expose COPILOT_HOME at $UserHome\.copilot so VS Code Agent Mode reads the same instructions and skills
+$CopilotTarget = [System.IO.Path]::GetFullPath($env:COPILOT_HOME).TrimEnd('\')
+$CopilotLink = [System.IO.Path]::GetFullPath("$UserHome\.copilot").TrimEnd('\')
+$isDifferentCopilotPath = $CopilotLink -ne $CopilotTarget
+if ($isDifferentCopilotPath) {
+	if (Test-Path $CopilotLink) {
+		Remove-Item $CopilotLink -Force -Recurse
+	}
+	New-Item -ItemType Junction -Path $CopilotLink -Target $CopilotTarget | Out-Null
+	Write-Host "JUNCTION  $CopilotLink -> $CopilotTarget"
 }
 
 # Tmux

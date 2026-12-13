@@ -9,7 +9,7 @@ title: Architecture
 - `.agents/` — Agent instructions and repository-managed skills for Google Antigravity and GitHub Copilot.
 - `.github/` — GitHub issue and pull-request templates.
 - `bash/` — Bash startup configuration.
-- `copilot/` — GitHub Copilot CLI settings.
+- `copilot/` — GitHub Copilot CLI settings (Windows only).
 - `docs/` — Workflow guidance and architecture decisions.
 - `fuzzel/` — Fuzzel Wayland application launcher configuration (Linux only).
 - `ghostty/` — Ghostty terminal configuration.
@@ -65,7 +65,7 @@ flowchart LR
 - **Setup runtime:** Windows setup depends on Scoop, the Windows registry's Shell Folders lookup, and validated environment variables for XDG paths (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME`, `XDG_STATE_HOME`, `XDG_BIN_HOME`, `XDG_RUNTIME_DIR`), tooling storage (`NUGET_PACKAGES`, `GH_CONFIG_DIR`, `AZURE_CONFIG_DIR`, `COPILOT_HOME`, `NPM_CONFIG_CACHE`, `NPM_CONFIG_PREFIX`, `NPM_CONFIG_USERCONFIG`, `NPM_CONFIG_GLOBALCONFIG`, `VSCODE_EXTENSIONS`, `VSCODE_AGENT_FOLDER`, `VSCODE_CLI_DATA_DIR`), and temp directories (`TEMP`, `TMP`).
 - **Shell tooling:** The Bash and PowerShell profiles initialize `fnm` and Oh My Posh; Bash also loads Angular CLI (`ng`) completions. Shortcuts invoke Lazygit, Neovim, Yazi (`y` cwd-on-exit wrapper), Claude (`claude`), and GitHub Copilot CLI (`copilot`).
 - **Yazi:** Uses `package.toml` (`ya pkg install`) to install the `yazi-rs/flavors:catppuccin-mocha` flavor referenced by `theme.toml`.
-- **Agent hosts:** Setup deploys repository instructions and skills for Google Antigravity CLI and GitHub Copilot CLI.
+- **Agent hosts:** Linux (home setup) deploys instructions and skills to Google Antigravity CLI (`~/.gemini/antigravity-cli/`); Windows (work setup) deploys them to GitHub Copilot CLI (`$env:COPILOT_HOME`) and junctions `$UserHome\.copilot` to `$env:COPILOT_HOME` when they differ so VS Code Agent Mode reads the same location. Each platform links to a single global location to avoid duplicate loading.
 - **Terminal and multiplexer tooling:** The settings target Ghostty, Windows Terminal, tmux, and psmux. Windows Terminal integrates profiles from WSL, Azure Cloud Shell, and Visual Studio. Linux tmux uses TPM with tmux-sensible, tmux-resurrect, tmux-continuum, and catppuccin/tmux; Windows psmux uses PPM with psmux-sensible, psmux-resurrect, psmux-continuum, and psmux-theme-catppuccin.
 - **Lazygit:** Editor actions invoke VS Code with `code --wait` and `code --goto`. Diffs render through `extdiff.sh`, a git external diff that runs GNU `diff` from `$XDG_CONFIG_HOME/lazygit` (default `~/.config/lazygit`), so git does not keep worktree files memory-mapped while lazygit shows a partially read diff; on Windows such mappings block editor writes with error 1224.
 - **Neovim:** `lazy.nvim` bootstraps catppuccin/nvim, Comment.nvim, nvim-treesitter, nvim-lspconfig, nvim-cmp (cmp-nvim-lsp, cmp-buffer, cmp-path, cmp-cmdline, LuaSnip, cmp_luasnip, and friendly-snippets), Telescope (with plenary), neo-tree.nvim (with nui.nvim and nvim-web-devicons), which-key, gitsigns, and lualine (with nvim-web-devicons). Missing Tree-sitter parsers are installed on demand using tree-sitter-cli and a C compiler. It enables the Angular (`angularls`) and TypeScript (`ts_ls`) language servers, which must be installed separately.

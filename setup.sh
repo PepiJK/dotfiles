@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 echo "Setting up symlinks..."
 
@@ -29,16 +30,12 @@ link "ghostty/config" "$HOME/.config/ghostty/config"
 link "oh-my-posh/star-ghostty.omp.json" "$HOME/.config/oh-my-posh/star-ghostty.omp.json"
 link "oh-my-posh/star-win-term.omp.json" "$HOME/.config/oh-my-posh/star-win-term.omp.json"
 
-# AI Agents (Google Antigravity & GitHub Copilot)
+# AI Agents (Google Antigravity — Linux home setup)
 link ".agents/AGENTS.md" "$HOME/.gemini/antigravity-cli/rules/AGENTS.md"
-link ".agents/AGENTS.md" "$HOME/.github/copilot-instructions.md"
-link ".agents/AGENTS.md" "$HOME/.agents/AGENTS.md"
-link "copilot/settings.json" "${COPILOT_HOME:-$HOME/.copilot}/settings.json"
 
-# AI Agent Skills (Google Antigravity & GitHub Copilot)
+# AI Agent Skills (Google Antigravity)
 for skill in pepi-unslop pepi-project-setup pepi-interview pepi-visualize pepi-show-me pepi-retro; do
 	link ".agents/skills/$skill" "$HOME/.gemini/antigravity-cli/skills/$skill"
-	link ".agents/skills/$skill" "$HOME/.agents/skills/$skill"
 done
 
 # Tmux
@@ -82,25 +79,49 @@ fi
 install_system() {
 	local src="$DOTFILES/$1"
 	local dst="$2"
+	SYSTEM_FILE_CHANGED=0
 
 	if [[ -L "$dst" ]] || ! cmp -s "$src" "$dst" 2>/dev/null; then
 		sudo install -Dm 644 "$src" "$dst"
 		echo "COPY  $dst <- $src"
-		return 0
+		SYSTEM_FILE_CHANGED=1
 	fi
-	return 1
 }
 
 # Display manager (Linux only, system-level; installed with 644 when /etc/greetd exists)
 if [[ -d /etc/greetd ]]; then
 	install_system "greetd/config.toml" "/etc/greetd/config.toml"
 	install_system "greetd/catppuccin-mocha.vtrgb" "/etc/greetd/catppuccin-mocha.vtrgb"
-	if install_system "greetd/override.conf" "/etc/systemd/system/greetd.service.d/override.conf"; then
+	install_system "greetd/override.conf" "/etc/systemd/system/greetd.service.d/override.conf"
+	if [[ "$SYSTEM_FILE_CHANGED" -eq 1 ]]; then
 		sudo systemctl daemon-reload
 	fi
 	install_system "greetd/20-quiet-printk.conf" "/etc/sysctl.d/20-quiet-printk.conf"
 	install_system "greetd/pam-greetd" "/etc/pam.d/greetd"
 	install_system "greetd/vconsole.conf" "/etc/vconsole.conf"
+fi
+
+# Check post-install tools and packages
+missing_prereqs=()
+if ! command -v oh-my-posh >/dev/null 2>&1; then
+	missing_prereqs+=("Oh My Posh - install from https://ohmyposh.dev/docs/installation/linux")
+fi
+if ! command -v fnm >/dev/null 2>&1; then
+	missing_prereqs+=("fnm - install from https://github.com/Schniz/fnm")
+fi
+if [[ ! -d "$HOME/.config/yazi/flavors/catppuccin-mocha.yazi" ]]; then
+	missing_prereqs+=("Yazi catppuccin-mocha flavor - install with: ya pkg install")
+fi
+if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
+	missing_prereqs+=("Tmux Plugin Manager (TPM) - install with: git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm")
+fi
+
+if [[ "${#missing_prereqs[@]}" -gt 0 ]]; then
+	echo ""
+	echo "Missing tools or packages:"
+	for item in "${missing_prereqs[@]}"; do
+		echo "  - $item"
+	done
 fi
 
 echo "Done."
