@@ -72,6 +72,8 @@ link "waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
 link "waybar/style.css" "$HOME/.config/waybar/style.css"
 link "waybar/power-menu.xml" "$HOME/.config/waybar/power-menu.xml"
 link "waybar/icons" "$HOME/.config/waybar/icons"
+link "waybar/icons/panel" "$HOME/.local/share/icons/Papirus-Dark/16x16/panel"
+link "waybar/icons/panel" "$HOME/.local/share/icons/Papirus-Dark/16x16@2x/panel"
 
 if command -v gsettings >/dev/null 2>&1; then
 	gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'

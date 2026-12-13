@@ -96,7 +96,6 @@
         "icon-size": 15,
         "spacing": 14,
         "icons": {
-            "nm-applet": "/home/josef/.config/waybar/icons/network.svg",
             "Insync": "/home/josef/.config/waybar/icons/insync.svg",
             "chrome_status_icon_1": "/home/josef/.config/waybar/icons/bitwarden.svg"
         }
