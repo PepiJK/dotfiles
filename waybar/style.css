@@ -43,18 +43,34 @@ window#waybar {
 #cpu,
 #memory,
 #pulseaudio,
-#power-profiles-daemon,
-#custom-dnd,
-#battery,
-#tray,
-#custom-power {
-    padding: 0 8px;
+#battery {
+    padding: 0 11px;
+    color: #a6adc8;
+    background: transparent;
+}
+
+#power-profiles-daemon {
+    padding: 0 10px 0 13px;
+    color: #a6adc8;
+    background: transparent;
+}
+
+#custom-dnd {
+    padding: 0 11px;
+    color: #a6adc8;
+    background: transparent;
+}
+
+#tray {
+    padding: 0 6px;
     color: #a6adc8;
     background: transparent;
 }
 
 #custom-power {
-    padding: 0 10px 0 8px;
+    padding: 0 13px 0 11px;
+    color: #a6adc8;
+    background: transparent;
 }
 
 #custom-power:hover {

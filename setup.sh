@@ -71,10 +71,15 @@ link "swaylock/config" "$HOME/.config/swaylock/config"
 link "waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
 link "waybar/style.css" "$HOME/.config/waybar/style.css"
 link "waybar/power-menu.xml" "$HOME/.config/waybar/power-menu.xml"
+link "waybar/icons" "$HOME/.config/waybar/icons"
 
 if command -v gsettings >/dev/null 2>&1; then
 	gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 	gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+	gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+	if gsettings list-schemas | grep -qx 'org.gnome.nautilus.list-view'; then
+		gsettings set org.gnome.nautilus.list-view default-zoom-level 'medium'
+	fi
 fi
 
 install_system() {
@@ -115,6 +120,9 @@ if [[ ! -d "$HOME/.config/yazi/flavors/catppuccin-mocha.yazi" ]]; then
 fi
 if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
 	missing_prereqs+=("Tmux Plugin Manager (TPM) - install with: git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm")
+fi
+if [[ ! -d "/usr/share/icons/Papirus-Dark" ]]; then
+	missing_prereqs+=("Papirus-Dark icon theme - install with: sudo pacman -S papirus-icon-theme")
 fi
 
 if [[ "${#missing_prereqs[@]}" -gt 0 ]]; then

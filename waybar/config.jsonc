@@ -2,7 +2,7 @@
 // [CUSTOM] Minimal Niri laptop bar: workspaces + window | date+time | cpu, memory, audio, power profile, DND, battery, tray.
 {
     "height": 30,
-    "spacing": 4,
+    "spacing": 0,
     "modules-left": [
         "niri/workspaces",
         "niri/window"
@@ -67,10 +67,10 @@
         "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "tooltip": true,
         "format-icons": {
-            "default": "",
-            "performance": "",
-            "balanced": "",
-            "power-saver": ""
+            "default": "󰓅",
+            "performance": "󰓅",
+            "balanced": "󰾅",
+            "power-saver": "󰾆"
         }
     },
     "custom/dnd": {
@@ -93,7 +93,13 @@
         "format-icons": ["", "", "", "", ""]
     },
     "tray": {
-        "spacing": 10
+        "icon-size": 15,
+        "spacing": 14,
+        "icons": {
+            "nm-applet": "/home/josef/.config/waybar/icons/network.svg",
+            "Insync": "/home/josef/.config/waybar/icons/insync.svg",
+            "chrome_status_icon_1": "/home/josef/.config/waybar/icons/bitwarden.svg"
+        }
     },
     "custom/power": {
         "format": "",
