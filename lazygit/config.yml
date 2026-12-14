@@ -21,3 +21,7 @@ gui:
             - "#f9e2af"
 os:
     editPreset: "nvim"
+git:
+    # Buffer the diff so Git releases mapped files before Lazygit pauses reading (Windows error 1224).
+    diffRenderers:
+        - command: 'python -ISc "import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())"'
