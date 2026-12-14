@@ -112,33 +112,37 @@ foreach ($entry in $ExtraPaths) {
 
 # Scoop: sync missing buckets and apps from scoop/scoopfile.json
 $ScoopCmd = "$env:SCOOP\shims\scoop.ps1"
-$HasScoop = (Test-Path $ScoopCmd) -or [bool](Get-Command scoop -ErrorAction SilentlyContinue)
+if (-not (Test-Path $ScoopCmd)) {
+	$ScoopCmd = Get-Command scoop -ErrorAction SilentlyContinue
+}
 $ScoopfilePath = Join-Path $Dotfiles "scoop\scoopfile.json"
 $MissingPrereqs = @()
 
-if (-not $HasScoop) {
+if (-not $ScoopCmd) {
 	$MissingPrereqs += "Scoop - install with: irm get.scoop.sh | iex (into `$env:SCOOP)"
 } elseif (Test-Path $ScoopfilePath) {
 	$Scoopfile = Get-Content $ScoopfilePath -Raw | ConvertFrom-Json
 	$MissingBuckets = @($Scoopfile.buckets | Where-Object { -not (Test-Path "$env:SCOOP\buckets\$($_.Name)") })
-	$MissingApps = @($Scoopfile.apps | Where-Object { -not (Test-Path "$env:SCOOP\apps\$($_.Name)\current") })
-	$NeedsScoopSync = ($MissingBuckets.Count -gt 0) -or ($MissingApps.Count -gt 0)
+	$MissingApps = @($Scoopfile.apps | Where-Object { $_.Name -and -not (Test-Path "$env:SCOOP\apps\$($_.Name)\current") } |
+		ForEach-Object { "$($_.Source)/$($_.Name)" })
 
-	if ($NeedsScoopSync) {
-		if ($MissingBuckets.Count -gt 0) {
-			Write-Host "Missing Scoop buckets: $(($MissingBuckets.Name) -join ', ')" -ForegroundColor Yellow
+	if (-not $MissingBuckets -and -not $MissingApps) {
+		Write-Host "Scoop buckets and apps up to date."
+	} elseif ([System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value -ne $UserSID) {
+		$MissingPrereqs += "Scoop - run in non-elevated PowerShell as ${UserName}:"
+		foreach ($bucket in $MissingBuckets) {
+			$MissingPrereqs += "  scoop bucket add $($bucket.Name) $($bucket.Source)"
 		}
-		if ($MissingApps.Count -gt 0) {
-			Write-Host "Missing Scoop apps: $(($MissingApps.Name) -join ', ')" -ForegroundColor Yellow
-		}
-		Write-Host "Syncing Scoop apps from $ScoopfilePath..."
-		if (Test-Path $ScoopCmd) {
-			& $ScoopCmd import $ScoopfilePath
-		} else {
-			scoop import $ScoopfilePath
+		if ($MissingApps) {
+			$MissingPrereqs += "  scoop install $($MissingApps -join ' ')"
 		}
 	} else {
-		Write-Host "Scoop buckets and apps up to date."
+		foreach ($bucket in $MissingBuckets) {
+			& $ScoopCmd bucket add $bucket.Name $bucket.Source
+		}
+		if ($MissingApps) {
+			& $ScoopCmd install @MissingApps
+		}
 	}
 }
 

@@ -44,7 +44,7 @@ flowchart LR
 ## Core Components
 
 - `setup.sh` is the Linux installer entry point. It creates symlinks from repository configurations to the user's home and application configuration paths.
-- `setup.ps1` is the Windows installer entry point. It targets a named user, requires Administrator privileges plus Scoop and XDG environment variables, syncs missing Scoop buckets and apps from `scoop/scoopfile.json`, creates symlinks and application-data junctions, and reports missing non-Scoop prerequisites.
+- `setup.ps1` is the Windows installer entry point. It targets a named user, requires Administrator privileges plus Scoop and XDG environment variables, creates symlinks and application-data junctions, and reports missing prerequisites. It installs missing buckets and apps from `scoop/scoopfile.json` only when the process SID matches the target user's SID. A separate administrator gets commands for the target user to run so Scoop operates on its Git repositories under the owning account.
 - The Bash and PowerShell profiles are interactive shell entry points. They load prompt and runtime tooling and expose command shortcuts.
 - The terminal, editor, multiplexer, and prompt folders contain settings consumed by their respective applications; Neovim also bootstraps its plugins at startup.
 
