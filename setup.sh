@@ -44,7 +44,6 @@ link "tmux/.tmux.conf" "$HOME/.tmux.conf"
 
 # Lazygit
 link "lazygit/config.yml" "$HOME/.config/lazygit/config.yml"
-link "lazygit/extdiff.sh" "$HOME/.config/lazygit/extdiff.sh"
 
 # Neovim
 link "nvim/init.lua" "$HOME/.config/nvim/init.lua"

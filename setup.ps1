@@ -263,7 +263,6 @@ Link "tmux\.tmux.conf" "$UserHome\.tmux.conf"
 
 # Lazygit
 Link "lazygit\config.yml" "$env:XDG_CONFIG_HOME\lazygit\config.yml"
-Link "lazygit\extdiff.sh" "$env:XDG_CONFIG_HOME\lazygit\extdiff.sh"
 
 # Neovim
 Link "nvim\init.lua" "$env:XDG_CONFIG_HOME\nvim\init.lua"
