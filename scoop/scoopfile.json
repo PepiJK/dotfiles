@@ -27,6 +27,10 @@
 			"Source": "main"
 		},
 		{
+			"Name": "bottom",
+			"Source": "main"
+		},
+		{
 			"Name": "dark",
 			"Source": "main"
 		},
