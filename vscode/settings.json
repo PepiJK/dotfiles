@@ -131,5 +131,6 @@
 	"chat.agentHost.shellTool.initScript.enabled": true,
 	"remote.tunnels.access.preventSleep": true,
     "sessions.experimental.detailsPosition": "left",
-    "workbench.colorTheme": "Catppuccin Mocha"
+	"workbench.colorTheme": "Catppuccin Mocha",
+	"workbench.startupEditor": "none"
 }
