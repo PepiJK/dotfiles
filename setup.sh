@@ -116,6 +116,9 @@ fi
 if ! command -v fnm >/dev/null 2>&1; then
 	missing_prereqs+=("fnm - install from https://github.com/Schniz/fnm")
 fi
+if ! command -v chrome-devtools-mcp >/dev/null 2>&1; then
+	missing_prereqs+=("Chrome DevTools MCP - install with: npm install -g chrome-devtools-mcp")
+fi
 if [[ ! -d "$HOME/.config/yazi/flavors/catppuccin-mocha.yazi" ]]; then
 	missing_prereqs+=("Yazi catppuccin-mocha flavor - install with: ya pkg install")
 fi

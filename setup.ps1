@@ -33,10 +33,14 @@ $RequiredEnv = [ordered]@{
 	XDG_STATE_HOME          = ".xdg\state"
 	XDG_BIN_HOME            = ".xdg\bin"
 	XDG_RUNTIME_DIR         = ".xdg\runtime"
-	NUGET_PACKAGES          = ".nuget\packages"
-	GH_CONFIG_DIR           = ".config\gh"
-	AZURE_CONFIG_DIR        = ".config\azure"
-	COPILOT_HOME            = ".copilot"
+	NUGET_PACKAGES           = ".nuget\packages"
+	NUGET_HTTP_CACHE_PATH    = ".nuget\v3-cache"
+	NUGET_PLUGINS_CACHE_PATH = ".nuget\plugins-cache"
+	DOTNET_CLI_HOME          = ""
+	GH_CONFIG_DIR            = ".config\gh"
+	AZURE_CONFIG_DIR         = ".config\azure"
+	COPILOT_HOME             = ".copilot"
+	COPILOT_CACHE_HOME       = ".xdg\cache\copilot"
 	TEMP                    = ".temp"
 	TMP                     = ".temp"
 	NPM_CONFIG_CACHE        = ".npm-cache"
@@ -80,15 +84,16 @@ if ($MissingEnv.Count -gt 0) {
 	$CreatedPaths = @()
 	foreach ($name in $MissingEnv) {
 		$rel = $RequiredEnv[$name]
-		Write-Host "[Environment]::SetEnvironmentVariable('$name', `"`$Root\$rel`", 'User')"
+		$target = if ($rel) { "`$Root\$rel" } else { "`$Root" }
+		Write-Host "[Environment]::SetEnvironmentVariable('$name', `"$target`", 'User')"
 		$isNewPath = $CreatedPaths -notcontains $rel
 		if ($isNewPath) {
 			$CreatedPaths += $rel
 			$isFileVar = $FileEnvVars -contains $name
 			if ($isFileVar) {
-				Write-Host "New-Item -ItemType File -Path `"`$Root\$rel`" -Force | Out-Null"
+				Write-Host "New-Item -ItemType File -Path `"$target`" -Force | Out-Null"
 			} else {
-				Write-Host "New-Item -ItemType Directory -Path `"`$Root\$rel`" -Force | Out-Null"
+				Write-Host "New-Item -ItemType Directory -Path `"$target`" -Force | Out-Null"
 			}
 		}
 	}
@@ -232,16 +237,22 @@ Link "powershell\Microsoft.PowerShell_profile.ps1" $UserProfilePath51
 Link "oh-my-posh\star-ghostty.omp.json" "$env:XDG_CONFIG_HOME\oh-my-posh\star-ghostty.omp.json"
 Link "oh-my-posh\star-win-term.omp.json" "$env:XDG_CONFIG_HOME\oh-my-posh\star-win-term.omp.json"
 
-# Windows Terminal (MS Store)
-Link "windows-terminal\settings.json" "$UserLocalAppData\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
-
-# Windows Terminal Preview (MS Store, same settings as stable)
-Link "windows-terminal\settings.json" "$UserLocalAppData\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\LocalState\settings.json"
+# Windows Terminal (MS Store — only link installed editions)
+$WinTermPackages = @(
+	"$UserLocalAppData\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe"
+	"$UserLocalAppData\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe"
+)
+foreach ($pkg in $WinTermPackages) {
+	if (Test-Path $pkg) {
+		Link "windows-terminal\settings.json" "$pkg\LocalState\settings.json"
+	}
+}
 
 # AI Agents (GitHub Copilot — Windows work setup)
 Link ".agents\AGENTS.md" "$env:COPILOT_HOME\copilot-instructions.md"
 Link ".agents\mcp-config.json" "$env:COPILOT_HOME\mcp-config.json"
 Link "copilot\settings.json" "$env:COPILOT_HOME\settings.json"
+Link "copilot\lsp-config.json" "$env:COPILOT_HOME\lsp-config.json"
 
 # AI Agent Skills (GitHub Copilot)
 $AgentSkills = @("pepi-unslop", "pepi-project-setup", "pepi-interview", "pepi-visualize", "pepi-show-me", "pepi-retro")
@@ -276,15 +287,9 @@ Link "yazi\yazi.toml" "$UserAppData\yazi\config\yazi.toml"
 Link "yazi\theme.toml" "$UserAppData\yazi\config\theme.toml"
 Link "yazi\package.toml" "$UserAppData\yazi\config\package.toml"
 
-# VS Code
-$VscodeDirs = @(
-	"$UserAppData\Code\User"
-	"$env:SCOOP\persist\vscode\data\user-data\User"
-)
-foreach ($VscodeDir in $VscodeDirs) {
-	Link "vscode\settings.json" "$VscodeDir\settings.json"
-	Link "vscode\keybindings.json" "$VscodeDir\keybindings.json"
-}
+# VS Code (standard install)
+Link "vscode\settings.json" "$UserAppData\Code\User\settings.json"
+Link "vscode\keybindings.json" "$UserAppData\Code\User\keybindings.json"
 
 # oh-my-posh AppData junctions
 EnsureScoopAppDataJunctions
@@ -310,16 +315,30 @@ if (-not ($HasWinTermStable -or $HasWinTermPreview -or $HasWinTermCmd)) {
 }
 
 $HasVsCodeCmd = [bool](Get-Command code -ErrorAction SilentlyContinue)
-$HasVsCodeScoop = Test-Path "$env:SCOOP\apps\vscode\current"
 $HasVsCodeUser = Test-Path "$UserLocalAppData\Programs\Microsoft VS Code\Code.exe"
-if (-not ($HasVsCodeCmd -or $HasVsCodeScoop -or $HasVsCodeUser)) {
-	$MissingPrereqs += "VS Code - install via Scoop (scoop install extras/vscode) or portable/installer"
+if (-not ($HasVsCodeCmd -or $HasVsCodeUser)) {
+	$MissingPrereqs += "VS Code - install via the standard Windows installer"
 }
 
 $HasCopilotCmd = [bool](Get-Command copilot -ErrorAction SilentlyContinue)
 $HasCopilotNpm = Test-Path "$env:NPM_CONFIG_PREFIX\copilot.ps1"
 if (-not ($HasCopilotCmd -or $HasCopilotNpm)) {
 	$MissingPrereqs += "GitHub Copilot CLI - install with: npm install -g @github/copilot (after fnm install --lts)"
+}
+
+$HasChromeDevToolsMcp = [bool](Get-Command chrome-devtools-mcp -ErrorAction SilentlyContinue) -or (Test-Path "$env:NPM_CONFIG_PREFIX\chrome-devtools-mcp.ps1")
+if (-not $HasChromeDevToolsMcp) {
+	$MissingPrereqs += "Chrome DevTools MCP - install with: npm install -g chrome-devtools-mcp"
+}
+
+$HasTsLs = [bool](Get-Command typescript-language-server -ErrorAction SilentlyContinue) -or (Test-Path "$env:NPM_CONFIG_PREFIX\typescript-language-server.ps1")
+if (-not $HasTsLs) {
+	$MissingPrereqs += "TypeScript Language Server - install with: npm install -g typescript typescript-language-server"
+}
+
+$HasCsharpLs = [bool](Get-Command csharp-ls -ErrorAction SilentlyContinue) -or (Test-Path "$env:DOTNET_CLI_HOME\.dotnet\tools\csharp-ls.exe")
+if (-not $HasCsharpLs) {
+	$MissingPrereqs += "C# Language Server - install with: dotnet tool install -g csharp-ls"
 }
 
 $HasYaziFlavor = Test-Path "$UserAppData\yazi\config\flavors\catppuccin-mocha.yazi"

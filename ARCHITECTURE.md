@@ -9,7 +9,7 @@ title: Architecture
 - `.agents/` — Agent instructions, global MCP server configuration, and repository-managed skills for Google Antigravity and GitHub Copilot.
 - `.github/` — GitHub issue and pull-request templates.
 - `bash/` — Bash startup configuration.
-- `copilot/` — GitHub Copilot CLI settings (Windows only).
+- `copilot/` — GitHub Copilot CLI settings and LSP configuration (Windows only).
 - `docs/` — Workflow guidance and architecture decisions.
 - `fuzzel/` — Fuzzel Wayland application launcher configuration (Linux only).
 - `ghostty/` — Ghostty terminal configuration.
@@ -62,7 +62,7 @@ flowchart LR
 
 ## External Integrations
 
-- **Setup runtime:** Windows setup depends on Scoop, the Windows registry's Shell Folders lookup, and validated environment variables for XDG paths (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME`, `XDG_STATE_HOME`, `XDG_BIN_HOME`, `XDG_RUNTIME_DIR`), tooling storage (`NUGET_PACKAGES`, `GH_CONFIG_DIR`, `AZURE_CONFIG_DIR`, `COPILOT_HOME`, `NPM_CONFIG_CACHE`, `NPM_CONFIG_PREFIX`, `NPM_CONFIG_USERCONFIG`, `NPM_CONFIG_GLOBALCONFIG`, `VSCODE_EXTENSIONS`, `VSCODE_AGENT_FOLDER`, `VSCODE_CLI_DATA_DIR`), and temp directories (`TEMP`, `TMP`).
+- **Setup runtime:** Windows setup depends on Scoop, the Windows registry's Shell Folders lookup, and validated environment variables for XDG paths (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME`, `XDG_STATE_HOME`, `XDG_BIN_HOME`, `XDG_RUNTIME_DIR`), tooling storage (`NUGET_PACKAGES`, `NUGET_HTTP_CACHE_PATH`, `NUGET_PLUGINS_CACHE_PATH`, `DOTNET_CLI_HOME`, `GH_CONFIG_DIR`, `AZURE_CONFIG_DIR`, `COPILOT_HOME`, `COPILOT_CACHE_HOME`, `NPM_CONFIG_CACHE`, `NPM_CONFIG_PREFIX`, `NPM_CONFIG_USERCONFIG`, `NPM_CONFIG_GLOBALCONFIG`, `VSCODE_EXTENSIONS`, `VSCODE_AGENT_FOLDER`, `VSCODE_CLI_DATA_DIR`), and temp directories (`TEMP`, `TMP`).
 - **Shell tooling:** The Bash and PowerShell profiles initialize `fnm` and Oh My Posh; Bash also loads Angular CLI (`ng`) completions. Shortcuts invoke Lazygit, Neovim, Yazi (`y` cwd-on-exit wrapper), Claude (`claude`), and GitHub Copilot CLI (`copilot`).
 - **Yazi:** Uses `package.toml` (`ya pkg install`) to install the `yazi-rs/flavors:catppuccin-mocha` flavor referenced by `theme.toml`.
 - **Agent hosts:** Linux (home setup) deploys instructions and skills to Google Antigravity CLI (`~/.gemini/antigravity-cli/`) and global MCP servers to `~/.gemini/config/mcp_config.json`; Windows (work setup) deploys instructions, global MCP servers (`mcp-config.json`), and skills to GitHub Copilot CLI (`$env:COPILOT_HOME`) and junctions `$UserHome\.copilot` to `$env:COPILOT_HOME` when they differ so VS Code Agent Mode reads the same location. Each platform links to a single global location to avoid duplicate loading.
