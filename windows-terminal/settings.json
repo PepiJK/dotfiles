@@ -25,6 +25,7 @@
 			"type": "remainingProfiles"
 		}
 	],
+	"rendering.graphicsAPI": "direct2d",
 	"profiles": {
 		"defaults": {
 			"colorScheme": "Catppuccin Mocha",
@@ -151,7 +152,7 @@
 	"tabSwitcherMode": "mru",
 	"theme": "dark",
 	"themes": [],
-	"useAcrylicInTabRow": true,
+	"useAcrylicInTabRow": false,
 	"warning.confirmOnClose": "automatic",
 	"warning.multiLinePaste": "never"
 }
