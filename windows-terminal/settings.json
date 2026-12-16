@@ -8,6 +8,62 @@
 				"input": "\u001b\r"
 			},
 			"id": "User.sendInput.8F63D3A9"
+		},
+		{
+			"command": {
+				"action": "moveFocus",
+				"direction": "left"
+			},
+			"id": "User.moveFocus.left"
+		},
+		{
+			"command": {
+				"action": "moveFocus",
+				"direction": "down"
+			},
+			"id": "User.moveFocus.down"
+		},
+		{
+			"command": {
+				"action": "moveFocus",
+				"direction": "up"
+			},
+			"id": "User.moveFocus.up"
+		},
+		{
+			"command": {
+				"action": "moveFocus",
+				"direction": "right"
+			},
+			"id": "User.moveFocus.right"
+		},
+		{
+			"command": {
+				"action": "resizePane",
+				"direction": "left"
+			},
+			"id": "User.resizePane.left"
+		},
+		{
+			"command": {
+				"action": "resizePane",
+				"direction": "down"
+			},
+			"id": "User.resizePane.down"
+		},
+		{
+			"command": {
+				"action": "resizePane",
+				"direction": "up"
+			},
+			"id": "User.resizePane.up"
+		},
+		{
+			"command": {
+				"action": "resizePane",
+				"direction": "right"
+			},
+			"id": "User.resizePane.right"
 		}
 	],
 	"copyOnSelect": false,
@@ -17,6 +73,38 @@
 		{
 			"id": "User.sendInput.8F63D3A9",
 			"keys": "shift+enter"
+		},
+		{
+			"id": "User.moveFocus.left",
+			"keys": "ctrl+shift+h"
+		},
+		{
+			"id": "User.moveFocus.down",
+			"keys": "ctrl+shift+j"
+		},
+		{
+			"id": "User.moveFocus.up",
+			"keys": "ctrl+shift+k"
+		},
+		{
+			"id": "User.moveFocus.right",
+			"keys": "ctrl+shift+l"
+		},
+		{
+			"id": "User.resizePane.left",
+			"keys": "ctrl+shift+alt+h"
+		},
+		{
+			"id": "User.resizePane.down",
+			"keys": "ctrl+shift+alt+j"
+		},
+		{
+			"id": "User.resizePane.up",
+			"keys": "ctrl+shift+alt+k"
+		},
+		{
+			"id": "User.resizePane.right",
+			"keys": "ctrl+shift+alt+l"
 		}
 	],
 	"launchMode": "maximized",
