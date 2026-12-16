@@ -212,16 +212,16 @@
 		"command": "-workbench.action.closeWindow",
 	},
 	{
-		"key": "shift+alt+=",
+		"key": "ctrl+shift+=",
 		"command": "workbench.action.terminal.split",
 	},
 	{
-		"key": "shift+alt+[BracketRight]",
+		"key": "ctrl+shift+[BracketRight]",
 		"command": "workbench.action.terminal.split",
 		"when": "isLinux",
 	},
 	{
-		"key": "shift+alt+-",
+		"key": "ctrl+shift+-",
 		"command": "workbench.action.terminal.split",
 	},
 	{

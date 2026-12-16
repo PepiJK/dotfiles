@@ -54,12 +54,12 @@ font-family = JetBrainsMono Nerd Font
 theme = dark:Catppuccin Mocha,light:Catppuccin Mocha
 font-size = 14
 
-# Window splitting (matches Windows Terminal defaults; US + DE/AT layouts)
-keybind = alt+shift+minus=new_split:down
-keybind = alt+shift+_=new_split:down
-keybind = alt+shift+equal=new_split:right
-keybind = alt+shift+plus=new_split:right
-keybind = alt+shift+*=new_split:right
+# Window splitting (US + DE/AT layouts)
+keybind = ctrl+shift+minus=new_split:down
+keybind = ctrl+shift+_=new_split:down
+keybind = ctrl+shift+equal=new_split:right
+keybind = ctrl+shift+plus=new_split:right
+keybind = ctrl+shift+*=new_split:right
 
 # Pane navigation (arrow keys + vim-style hjkl)
 keybind = alt+left=goto_split:left
