@@ -132,5 +132,8 @@
 	"remote.tunnels.access.preventSleep": true,
     "sessions.experimental.detailsPosition": "left",
 	"workbench.colorTheme": "Catppuccin Mocha",
-	"workbench.startupEditor": "none"
+    "workbench.startupEditor": "none",
+    "workbench.browser.enableRemoteProxy": true,
+    "sessions.showChatTabs": "multiple",
+    "chat.persistentProgressVerbosity": "compact"
 }
