@@ -135,5 +135,7 @@
     "workbench.startupEditor": "none",
     "workbench.browser.enableRemoteProxy": true,
     "sessions.showChatTabs": "multiple",
-    "chat.persistentProgressVerbosity": "compact"
+    "chat.persistentProgressVerbosity": "compact",
+    "chat.agentMerge.enabled": true,
+    "mssql.openQueryResultsInTabByDefaultDoNotShowPrompt": true
 }

@@ -274,4 +274,16 @@
 		"command": "workbench.action.terminal.resizePaneRight",
 		"when": "terminalFocus",
 	},
+	{
+		"key": "ctrl+shift+q",
+		"command": "workbench.view.extension.objectExplorer",
+	},
+	{
+		"key": "ctrl+shift+b",
+		"command": "workbench.action.browser.open",
+	},
+	{
+		"key": "ctrl+shift+b",
+		"command": "-workbench.action.tasks.build",
+	},
 ]
