@@ -42,6 +42,7 @@ Flag unneeded code, guards, or low-value tests (say whether to delete, trim, or 
 Do not ask for tests on rare edge cases, UI polish, or nits. Only ask for a test if you name the realistic regression and why existing checks miss it.
 
 Severity: blocker (intent is broken), should (real bug callers will hit), nit (everything else).
+For every blocker or should, show a realistic trigger and reachable code path, expected vs. actual behavior, and the concrete consequence. Omit speculative issues. APPROVE with no findings is a valid outcome.
 Reply format:
 VERDICT: APPROVE or CHANGES
 S1 [blocker|should|nit] <file>:<line> <issue>. Fix: <suggestion>
@@ -59,7 +60,7 @@ Re-run checks and `git diff --shortstat <base>`. If the PR grew meaningfully fro
 
 ## 4. Follow-up rounds
 
-Run another round only if a `blocker` or `should` is still open, or if behavior code changed after the last review.
+Run another round only if a `blocker` or `should` is still open, or if behavior changed after the last review. For post-approval fixes, review only the changes since approval and their interactions. After a rebase, compare the old and new PR patches (e.g. `git range-diff <old-base>..<old-head> <new-base>..<new-head>`) and check affected behavior against the new base. Skip unrelated upstream changes.
 
 Send a fresh review task (or follow up the existing review subagent) with the original brief, what you fixed or disputed (with evidence), and the diff since the last round. Ask the reviewer to check only open findings and changed code, and mark each old ID as `resolved` or `still open: <reason>`.
 

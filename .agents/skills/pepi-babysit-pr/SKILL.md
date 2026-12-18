@@ -31,6 +31,7 @@ In GitHub Copilot CLI / VS Code Agent Mode, you can run `pr-wait.py` with `power
 - Act only on checks, policies, and comments newer than the latest push. Verify every bot or human finding against the code before changing anything, and separate real breaks from CI flakes.
 - Dismiss false positives or low-value asks with a direct, concise technical reply (lead with the conclusion, cite the relevant file/line/check, no filler) and resolve the thread (`fixed`/`wontFix` on Azure DevOps) only after the reply is posted. Do not add model or bot attribution headers.
 - Keep the PR small: prove each fix, keep a permanent test only if it clears the repo's testing bar, and prefer deleting or narrowing code. If review fixes start growing the PR meaningfully, stop immediately and check with the user.
+- Before pushing a behavioral change to a previously approved diff (including CI fixes, review feedback, rebases and conflict resolutions), prove it and get targeted follow-up approval via `pepi-review-loop`. Skip this for history-only rebases and non-behavioral edits.
 
 ## Base branch and merge
 

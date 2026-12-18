@@ -20,9 +20,11 @@ Supports both **GitHub** (`gh`) and **Azure DevOps** (`az` with `azure-devops` e
 
 ## Steps
 
+Before coding in GitHub Copilot, use `rubber-duck` only for consequential architectural decisions that would be costly to reverse. Give it the proposed approach and constraints, ask it to challenge assumptions and suggest simpler alternatives, then evaluate its feedback before implementing. Skip this for routine changes.
+
 1. **Finish the change:** Create a branch if on the default branch (follow repo branch conventions if documented). Make the smallest change that solves the goal.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks, or running the app for UI/runtime work). Delete temporary repro tests unless they clear the repo's testing bar.
-3. **Review loop:** Run `pepi-review-loop` against the base branch and resolve any real findings before opening or pushing the PR.
+3. **Review loop:** Run `pepi-review-loop` against the base branch and resolve any real findings before opening or pushing the PR. If a subsequent rebase, conflict resolution, CI fix or review response changes behavior, prove the change and get targeted follow-up approval before pushing.
 4. **Open the PR:** Rebase onto the latest default branch and open a real PR (not a draft). Follow the repository's PR template if one exists (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, `.azuredevops/pull_request_template.md`, `docs/pull_request_template.md`, or a documented workflow template); otherwise write a short problem/fix summary and a Verification note (`Tests kept: none` is fine). Attach screenshots when they help and you have a way to upload them. Do not add model or harness attribution blurbs.
 	- **GitHub:** `gh pr create --title ... --body ...`
 	- **Azure DevOps:** `az repos pr create --title ... --description ... --source-branch <branch> --target-branch <base> --auto-complete false` (link work items with `--work-items <id>` when applicable).
