@@ -13,6 +13,7 @@ My name is Josef (pepi), a Fullstack Software Engineer focused on Agentic Engine
 
 - When mentioning GitHub Copilot, or just copilot, I mean the locally installed `@github/copilot`.
 - Questions that ask for an explanation, opinion, or analysis are read-only: do not edit files.
+- When explaining non-trivial logic, flows, architecture, or PR changes, skip preambles and lead with compact visuals (call/component/file trees, diffs, or Mermaid) over dense prose.
 
 ## Implementation
 

@@ -1,7 +1,6 @@
 ---
 name: pepi-retro
-description: Conduct a retrospective on a coding session to improve the agent's environment, guardrails, and instructions.
-disable-model-invocation: true
+description: Use when asked for a session retro or retrospective, or to review what caused friction in a coding session across tooling, linters/CI guardrails, navigation, and agent instructions.
 ---
 
 # Retrospective

@@ -35,7 +35,7 @@ link ".agents/AGENTS.md" "$HOME/.gemini/antigravity-cli/rules/AGENTS.md"
 link ".agents/mcp-config.json" "$HOME/.gemini/config/mcp_config.json"
 
 # AI Agent Skills (Google Antigravity)
-for skill in pepi-unslop pepi-project-setup pepi-interview pepi-visualize pepi-show-me pepi-retro; do
+for skill in pepi-unslop pepi-project-setup pepi-interview pepi-retro; do
 	link ".agents/skills/$skill" "$HOME/.gemini/antigravity-cli/skills/$skill"
 done
 
