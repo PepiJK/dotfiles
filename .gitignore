@@ -1,3 +1,5 @@
 /windows-terminal/state.json
 .scratch
 corporate-setup.md
+__pycache__/
+*.py[cod]

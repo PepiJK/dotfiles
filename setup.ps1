@@ -255,7 +255,7 @@ Link "copilot\settings.json" "$env:COPILOT_HOME\settings.json"
 Link "copilot\lsp-config.json" "$env:COPILOT_HOME\lsp-config.json"
 
 # AI Agent Skills (GitHub Copilot)
-$AgentSkills = @("pepi-unslop", "pepi-project-setup", "pepi-interview", "pepi-retro")
+$AgentSkills = @("pepi-unslop", "pepi-project-setup", "pepi-interview", "pepi-retro", "pepi-full-implement", "pepi-babysit-pr", "pepi-review-loop")
 foreach ($skill in $AgentSkills) {
 	$skillDir = ".agents\skills\$skill"
 	LinkJunction $skillDir "$env:COPILOT_HOME\skills\$skill"
