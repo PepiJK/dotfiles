@@ -274,8 +274,9 @@ if ($isDifferentCopilotPath) {
 	Write-Host "JUNCTION  $CopilotLink -> $CopilotTarget"
 }
 
-# Tmux
+# Tmux / Psmux
 Link "tmux\.tmux.conf" "$UserHome\.tmux.conf"
+Link "tmux\.psmux.conf" "$UserHome\.psmux.conf"
 
 # Lazygit
 Link "lazygit\config.yml" "$env:XDG_CONFIG_HOME\lazygit\config.yml"
@@ -363,6 +364,11 @@ if (-not $HasCsharpLs) {
 $HasYaziFlavor = Test-Path "$UserAppData\yazi\config\flavors\catppuccin-mocha.yazi"
 if (-not $HasYaziFlavor) {
 	$MissingPrereqs += "Yazi catppuccin-mocha flavor - install with: ya pkg install"
+}
+
+$HasPpm = Test-Path "$PsmuxTarget\plugins\ppm\ppm.ps1"
+if (-not $HasPpm) {
+	$MissingPrereqs += 'Psmux Plugin Manager (PPM) - install with: git clone --depth 1 https://github.com/psmux/psmux-plugins.git "$env:TEMP\psmux-plugins"; Copy-Item "$env:TEMP\psmux-plugins\ppm" "$env:USERPROFILE\.psmux\plugins\ppm" -Recurse -Force; Remove-Item "$env:TEMP\psmux-plugins" -Recurse -Force'
 }
 
 if ($MissingPrereqs.Count -gt 0) {

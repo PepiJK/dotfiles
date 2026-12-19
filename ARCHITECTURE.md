@@ -54,7 +54,7 @@ flowchart LR
 - `setup.sh` and `setup.ps1` remain the source of truth for configuration-to-target mappings; shared configuration targets stay aligned across platforms.
 - Repository configuration is the live source: setup scripts create links or junctions rather than independent copies.
 - Platform-specific behavior stays behind guards in shared configuration or in a platform-specific configuration file.
-- The shared tmux configuration gates Windows-only behavior so it can serve tmux on Linux and psmux on Windows.
+- The shared `.tmux.conf` holds common settings and Linux TPM plugins, while `.psmux.conf` sources `~/.tmux.conf` and layers Windows-only psmux settings and PPM plugins so TPM and PPM only scan their own platform's plugins.
 
 ## Data Stores
 
