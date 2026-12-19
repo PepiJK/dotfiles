@@ -39,6 +39,7 @@ $RequiredEnv = [ordered]@{
 	DOTNET_CLI_HOME          = ""
 	GH_CONFIG_DIR            = ".config\gh"
 	AZURE_CONFIG_DIR         = ".config\azure"
+	AZURE_DEVOPS_CACHE_DIR   = ".xdg\cache\azure-devops"
 	COPILOT_HOME             = ".copilot"
 	COPILOT_CACHE_HOME       = ".xdg\cache\copilot"
 	TEMP                    = ".temp"
@@ -305,6 +306,24 @@ if (Test-Path $PsmuxLink) {
 }
 New-Item -ItemType Junction -Path $PsmuxLink -Target $PsmuxTarget | Out-Null
 Write-Host "JUNCTION  $PsmuxLink -> $PsmuxTarget"
+
+# Aspire (only when ASPIRE_HOME is configured and exists)
+$AspireHome = (Get-Item "Env:ASPIRE_HOME" -ErrorAction SilentlyContinue).Value
+if (-not $AspireHome) {
+	$AspireHome = (Get-ItemProperty $UserEnvKey -Name "ASPIRE_HOME" -ErrorAction SilentlyContinue).ASPIRE_HOME
+}
+if ($AspireHome -and (Test-Path $AspireHome)) {
+	$AspireTarget = "$env:XDG_DATA_HOME\aspire"
+	$AspireLink = "$UserHome\.aspire"
+	if (-not (Test-Path $AspireTarget)) {
+		New-Item -ItemType Directory -Path $AspireTarget -Force | Out-Null
+	}
+	if (Test-Path $AspireLink) {
+		Remove-Item $AspireLink -Force -Recurse
+	}
+	New-Item -ItemType Junction -Path $AspireLink -Target $AspireTarget | Out-Null
+	Write-Host "JUNCTION  $AspireLink -> $AspireTarget"
+}
 
 # Check non-Scoop tools and post-install packages
 $HasWinTermStable = Test-Path "$UserLocalAppData\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe"
